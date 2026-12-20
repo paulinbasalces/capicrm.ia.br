@@ -1,9 +1,8 @@
 /*
   ═══════════════════════════════════════════════════════════
-  ÚLTIMA MODIFICAÇÃO: 21/12/2026 — 14:32 (horário de Brasília)
+  ÚLTIMA MODIFICAÇÃO: 21/12/2026 — 16:15 (horário de Brasília)
   Autor: Paulin Basalces / Estúdio Basalces
-  Tipo de alteração: Ajuste de copy nos planos (Opção A)
-  Arquivos afetados: index.html, style.css, main.js
+  Projeto: CAPI CRM - Landing Page
   ═══════════════════════════════════════════════════════════
 */
 // ============================================
