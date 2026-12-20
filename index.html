@@ -1,492 +1,443 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- SEO & Meta Tags -->
-    <title>CAPI CRM | Atendimento que vende. Escala que cresce.</title>
-    <meta name="description" content="O CAPI CRM centraliza WhatsApp e Instagram em um só painel. IA preenche o CRM, faz follow-up e entrega venda quente. Teste 7 dias.">
-    <meta name="keywords" content="CRM, WhatsApp Business, automação, IA, atendimento, vendas, follow-up">
-    <meta name="author" content="CAPI CRM">
-    <meta name="robots" content="index, follow">
-    
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://capicrm.ia.br/">
-    <meta property="og:title" content="CAPI CRM | Atendimento que vende. Escala que cresce.">
-    <meta property="og:description" content="Nenhum lead esquecido. Nenhuma conversa perdida. IA que preenche CRM e faz follow-up automático.">
-    <meta property="og:image" content="https://capicrm.ia.br/og-image.jpg">
-    <meta property="og:locale" content="pt_BR">
-    <meta property="og:site_name" content="CAPI CRM">
-    
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://capicrm.ia.br/">
-    <meta property="twitter:title" content="CAPI CRM | Atendimento que vende. Escala que cresce.">
-    <meta property="twitter:description" content="Nenhum lead esquecido. Nenhuma conversa perdida. IA que preenche CRM e faz follow-up automático.">
-    <meta property="twitter:image" content="https://capicrm.ia.br/twitter-image.jpg">
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/favicon-capi.svg">
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Sora:wght@500;700;800&display=swap" rel="stylesheet">
-    
-    <!-- CSS -->
-    <link rel="stylesheet" href="style.css">
-    
-    <!-- Umami Analytics -->
-    <script defer src="https://cloud.umami.is/script.js" data-website-id="77a30db0-6968-4a80-81aa-db897de08b65"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAPI CRM | Atendimento que vende. Escala que cresce.</title>
+<meta name="description" content="A Central de Atendimento desenhada para o seu WhatsApp. A CAPI CRM organiza conversas, preenche o CRM com IA e acelera o fechamento — sem complicação.">
+<meta name="keywords" content="CRM, WhatsApp, atendimento, IA, vendas, funil, follow-up, CAPI CRM">
+<meta name="author" content="CAPI CRM">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://capicrm.ia.br/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="CAPI CRM | Atendimento que vende. Escala que cresce.">
+<meta property="og:description" content="A Central de Atendimento desenhada para o seu WhatsApp. IA que organiza, preenche o CRM e acelera o fechamento.">
+<meta property="og:url" content="https://capicrm.ia.br/">
+<meta property="og:image" content="https://capicrm.ia.br/img/capi-og.png">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="CAPI CRM">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CAPI CRM | Atendimento que vende. Escala que cresce.">
+<meta name="twitter:description" content="A Central de Atendimento desenhada para o seu WhatsApp.">
+<meta name="twitter:image" content="https://capicrm.ia.br/img/capi-og.png">
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%235B7553'/%3E%3Ctext x='50' y='65' font-size='50' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Styles -->
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="top">
 
-    <!-- HEADER -->
-    <header class="site-header">
-        <a href="#top" class="logo">CAPI <span class="crm">CRM</span><span class="dot">.</span></a>
-        <nav>
-            <a href="#solucoes">Soluções</a>
-            <a href="#como-funciona">Como funciona</a>
-            <a href="#planos">Planos</a>
-        </nav>
-        <div style="display: flex; align-items: center; gap: 1rem;">
-            <button id="dark-toggle" aria-label="Alternar tema"></button>
-            <a href="#planos" class="btn-primary" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Assinar</a>
-        </div>
-    </header>
+<!-- HEADER -->
+<header class="site-header" role="banner">
+  <a href="#top" class="logo" aria-label="CAPI CRM - voltar ao topo">CAPI <span class="crm">CRM</span><span class="dot">.</span></a>
+  <nav role="navigation" aria-label="Navegação principal">
+    <a href="#solucoes">Soluções</a>
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#planos">Planos</a>
+    <a href="#planos" class="btn-text">Assinar</a>
+  </nav>
+  <button id="dark-toggle" aria-label="Alternar modo escuro" title="Alternar modo escuro">🌙</button>
+</header>
 
-    <!-- HERO (Layout 2 colunas - Print 1) -->
-        <section class="hero" id="top">
-        <div class="container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; text-align: left;">
-            <div>
-                <span class="badge">★ Atendimento que vende. Escala que cresce.</span>
-                <h1 style="text-align: left;">Atendimento que vende.<br><span class="hl-underline" style="color: var(--brand-primary);">Escala que cresce.</span></h1>
-                <p class="lead" style="text-align: left; margin-left: 0;">A primeira Central de Atendimento desenhada para o seu WhatsApp. Sem a complexidade de CRMs tradicionais. Você continua conversando do seu jeito, e a Capi organiza, transcreve e acelera o fechamento nos bastidores.</p>
-                
-                <div class="hero-ctas" style="justify-content: flex-start;">
-                    <a href="diagnostico.html" class="btn-primary" data-umami-event="cta_diagnostico" data-umami-event-origem="hero">Descobrir quanto meu WhatsApp perde hoje</a>
-                </div>
-                <div class="trust-badges" style="justify-content: flex-start; margin-top: 1rem;">
-                    <span>🦫 Você no WhatsApp. A Capi cuidando do resto.</span>
-                </div>
-            </div>
-
-            <!-- Dashboard Mockup (com dados - Print 1) -->
-            <div class="dashboard-mockup" style="margin-top: 0;">
-                <div class="mockup-header">
-                    <span class="mockup-status">● Sistema ativo</span>
-                    <span class="mockup-note">* Exemplo demonstrativo • Métricas variam por operação</span>
-                </div>
-                <div class="mockup-stats">
-                    <div class="stat"><strong>847</strong><span>Conversas hoje</span></div>
-                    <div class="stat"><strong>94%</strong><span>Resolvidas por IA</span></div>
-                    <div class="stat"><strong>R$ 48k</strong><span>Vendas geradas</span></div>
-                </div>
-                <div class="mockup-chats">
-                    <div class="chat-bubble">
-                        <div class="chat-avatar" style="background: var(--brand-primary); color: #fff; width: 32px; height: 32px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; margin-right: 0.75rem;">MC</div>
-                        <div class="chat-content" style="display: inline; vertical-align: middle;">
-                            <strong>Maria Clara</strong>
-                            <p>Quero saber mais sobre o plano Pro...</p>
-                        </div>
-                        <span class="chat-tag">IA respondeu</span>
-                    </div>
-                    <div class="chat-bubble">
-                        <div class="chat-avatar" style="background: var(--brand-primary); color: #fff; width: 32px; height: 32px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; margin-right: 0.75rem;">RF</div>
-                        <div class="chat-content" style="display: inline; vertical-align: middle;">
-                            <strong>Ricardo Ferreira</strong>
-                            <p>Fechado! Vou assinar o anual...</p>
-                        </div>
-                        <span class="chat-tag tag-neg">Negociação</span>
-                    </div>
-                    <div class="chat-bubble">
-                        <div class="chat-avatar" style="background: var(--brand-primary); color: #fff; width: 32px; height: 32px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; margin-right: 0.75rem;">JL</div>
-                        <div class="chat-content" style="display: inline; vertical-align: middle;">
-                            <strong>Julia Lima</strong>
-                            <p>Quanto custa o plano Pro?</p>
-                        </div>
-                        <span class="chat-tag">● IA respondeu em 2s</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Banner Pioneiro -->
-    <div class="container">
-        <div class="banner-pioneiro">
-            <p>⚡ Programa Pioneiro: 5 vagas com 50% no setup + garantia de 30 dias.</p>
-            <a href="diagnostico.html" class="btn-primary" style="padding: 0.6rem 1.2rem; font-size: 0.9rem;">Quero ser pioneiro</a>
-        </div>
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container">
+    <span class="badge">★ Atendimento que vende. Escala que cresce.</span>
+    <h1 id="hero-title">
+      <span class="hl-underline">Atendimento que vende.</span><br>
+      Escala que cresce.
+    </h1>
+    <p class="lead">
+      A Central de Atendimento desenhada para o seu WhatsApp. Sem a complexidade de CRMs tradicionais. Você continua conversando do seu jeito, e a Capi organiza e acelera o fechamento nos bastidores.
+    </p>
+    <div class="hero-ctas">
+      <a href="diagnostico.html" class="btn-primary">Descobrir quanto meu WhatsApp perde hoje</a>
+      <a href="#planos" class="btn-secondary">Ver planos</a>
+    </div>
+    <div class="trust-badges" aria-label="Selos de confiança">
+      <span>🦫 Você no WhatsApp. A Capi cuidando do resto.</span>
+      <span>● Sistema ativo</span>
     </div>
 
-    <!-- Nichos -->
-    <section class="nichos">
-        <div class="container">
-            <p style="margin-bottom: 1rem; color: var(--text-soft);">A CAPI fala a língua do seu negócio:</p>
-            <div class="nicho-grid" style="max-width: 600px; margin: 0 auto;">
-                <a href="corretores.html" class="card-nicho">🏠 Corretores e imobiliárias</a>
-                <a href="saude.html" class="card-nicho">🩺 Clínicas e saúde</a>
-                <a href="diagnostico.html" class="card-nicho" style="border-style: dashed;">💬 Meu nicho não está aqui</a>
-            </div>
+    <!-- DASHBOARD MOCKUP -->
+    <div class="dashboard-mockup" role="img" aria-label="Exemplo ilustrativo do painel da CAPI CRM">
+      <div class="mockup-header">
+        <span class="mockup-status">● Sistema ativo</span>
+        <span class="mockup-note">* Exemplo demonstrativo • Métricas variam por operação</span>
+        <span class="mockup-badge-ilustrativo">Exemplo ilustrativo</span>
+      </div>
+      <div class="mockup-stats">
+        <div class="stat"><strong>847</strong><span>Conversas hoje</span></div>
+        <div class="stat"><strong>94%</strong><span>Resolvidas por IA</span></div>
+        <div class="stat"><strong>R$ 48k</strong><span>Vendas geradas</span></div>
+      </div>
+      <div class="mockup-chats">
+        <div class="chat-bubble">
+          <strong>MC <span style="font-weight:400;color:var(--text-soft);">Maria Clara</span></strong>
+          <p>Quero saber mais sobre o plano Pro...</p>
+          <span class="chat-tag">IA respondeu</span>
         </div>
-    </section>
-
-    <!-- SEÇÃO: O FIM DO IMPROVISO (OCEANO AZUL) -->
-    <section style="background: var(--bg-tint); padding: 4rem 0; margin: 2rem 0; border-radius: 12px;">
-        <div class="container">
-            <h2 style="text-align: center; margin-bottom: 3rem;">Por que o seu atendimento atual está travando seu crescimento?</h2>
-            <div class="grid-3" style="gap: 2rem;">
-                <!-- Coluna 1: O Caos -->
-                <div class="card-feature" style="border-color: var(--alert-border);">
-                    <h3 style="color: var(--alert-text);">❌ O Caos da Planilha + Zap</h3>
-                    <p>Lead cai no limbo, você perde tempo digitando o que já falou e não tem como saber quantas vendas escaparam pelo "dedo escorregadio".</p>
-                </div>
-
-                <!-- Coluna 2: O Excesso -->
-                <div class="card-feature">
-                    <h3>❌ CRMs Tradicionais Complexos</h3>
-                    <p>Feitos para grandes times. Exigem semanas de configuração, cobram por usuário e te obrigam a virar "operador de software" em vez de focar no cliente.</p>
-                </div>
-
-                <!-- Coluna 3: A Solução CAPI (Destaque) -->
-                <div class="card-feature" style="background: var(--brand-dark); color: #F5F2EB; border: none; position: relative; overflow: hidden;">
-                    <span style="position: absolute; top: 12px; right: 12px; background: var(--cta-on-dark); color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: bold; font-family: 'Sora', sans-serif;">O JEITO CAPI</span>
-                    <h3 style="color: #F5F2EB;">✅ Atendimento que Vende</h3>
-                    <p style="color: rgba(245,242,235,0.85);">Nativo do WhatsApp. A inteligência organiza o funil, transcreve áudios e distribui os leads automaticamente. Você só foca no que importa: fechar a venda.</p>
-                </div>
-            </div>
+        <div class="chat-bubble">
+          <strong>RF <span style="font-weight:400;color:var(--text-soft);">Ricardo Ferreira</span></strong>
+          <p>Fechado! Vou assinar o anual...</p>
+          <span class="chat-tag tag-neg">Negociação</span>
         </div>
-    </section>
-    <!-- FIM DA SEÇÃO -->
-
-    <!-- 4 Pilares -->
-    <section id="solucoes">
-        <div class="container">
-            <h2>Um sistema completo para vender mais –<br>sem perder nenhum contato pelo caminho</h2>
-            <p class="sub">Quatro pilares integrados que tiram o peso operacional da sua equipe e transformam atendimento em vendas previsíveis.</p>
-            
-            <div class="grid-4">
-                <div class="card-feature">
-                    <h3>💬 Centralize conversas</h3>
-                    <p>Unifique WhatsApp e Instagram em um só painel. Cada mensagem nova já cria o contato certo no CRM, sem digitação manual.</p>
-                </div>
-                <div class="card-feature">
-                    <h3>🎙️ Transcrição e Organização</h3>
-                    <p>Mande áudio à vontade. O Motor UAI transcreve automaticamente e preenche os dados do funil, mantendo o histórico sempre atualizado.</p>
-                </div>
-                <div class="card-feature">
-                    <h3>⚡ Distribuição Inteligente</h3>
-                    <p>Regras automáticas enviam o lead para o atendente certo na hora. Fim da sobrecarga e da demora na primeira resposta.</p>
-                </div>
-                <div class="card-feature">
-                    <h3>🤖 IA com o seu Tom de Voz</h3>
-                    <p>Configure o agente de atendimento com o seu jeito de falar (modo livre ou estruturado). Ele qualifica e você assume para fechar.</p>
-                </div>
-            </div>
+        <div class="chat-bubble">
+          <strong>JL <span style="font-weight:400;color:var(--text-soft);">Julia Lima</span></strong>
+          <p>Quanto custa o plano Pro?</p>
+          <span class="chat-tag">● IA respondeu em 2s</span>
         </div>
-    </section>
+      </div>
+    </div>
 
-    <!-- Dor (Seção Escura com card visual - Print 1) -->
-    <section class="dor">
-        <div class="container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;">
-            <div class="dor-visual">
-                <div class="dor-card" style="background: var(--alert-bg); border: 1px solid var(--alert-border); border-radius: 12px; padding: 1.5rem;">
-                    <strong style="color: var(--alert-text); display: block; margin-bottom: 0.5rem;">️ Sistema sobrecarregado</strong>
-                    <span style="font-size: 0.85rem; color: var(--alert-text); display: block; margin-bottom: 1rem;">127 mensagens não lidas</span>
-                    <ul style="list-style: none; padding: 0; margin: 0;">
-                        <li style="padding: 0.75rem 0; border-bottom: 1px solid var(--alert-border); font-size: 0.9rem; display: flex; justify-content: space-between;">
-                            Lead esperando há 4h <span style="color: var(--alert-text); font-size: 0.8rem;">Sem resposta</span>
-                        </li>
-                        <li style="padding: 0.75rem 0; border-bottom: 1px solid var(--alert-border); font-size: 0.9rem; display: flex; justify-content: space-between;">
-                            Follow-up não enviado <span style="color: var(--alert-text); font-size: 0.8rem;">Cliente perdido</span>
-                        </li>
-                        <li style="padding: 0.75rem 0; border-bottom: 1px solid var(--alert-border); font-size: 0.9rem; display: flex; justify-content: space-between;">
-                            Equipe sobrecarregada <span style="color: var(--alert-text); font-size: 0.8rem;">Tempo médio: 3h</span>
-                        </li>
-                        <li style="padding: 0.75rem 0; font-size: 0.9rem; display: flex; justify-content: space-between;">
-                            "Já perguntei isso 3 vezes..." <span style="color: var(--alert-text); font-size: 0.8rem;">Cliente frustrado</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-            <div>
-                <h2 style="text-align: left; color: #F5F2EB;">O atendimento virou o gargalo do crescimento.</h2>
-                <ul class="lista-dor" style="max-width: none; margin-top: 2rem;">
-                    <li style="padding: 0.75rem 0; border-bottom: 1px solid rgba(245,242,235,0.1); font-size: 1.05rem;">✕ Leads sem resposta que viram vendas perdidas</li>
-                    <li style="padding: 0.75rem 0; border-bottom: 1px solid rgba(245,242,235,0.1); font-size: 1.05rem;"> Follow-ups esquecidos que custam dinheiro</li>
-                    <li style="padding: 0.75rem 0; border-bottom: 1px solid rgba(245,242,235,0.1); font-size: 1.05rem;">✕ Equipe sobrecarregada sem tempo para vender</li>
-                    <li style="padding: 0.75rem 0; font-size: 1.05rem;">✕ Clientes frustrados que não voltam mais</li>
-                </ul>
-            </div>
-        </div>
-    </section>
+    <!-- BANNER PIONEIRO -->
+    <div class="banner-pioneiro" role="alert">
+      <p>⚡ Programa Pioneiro: 5 vagas com 50% no setup + garantia de 30 dias.</p>
+      <a href="diagnostico.html" class="btn-primary">Quero ser pioneiro</a>
+    </div>
+  </div>
+</section>
 
-    <!-- Solução (Fundo escuro - Print 1) -->
-    <section class="solucao" style="background: var(--brand-dark); padding: 4rem 0;">
-        <div class="container">
-            <h2 style="color: #F5F2EB;">CAPI CRM resolve isso.</h2>
-            <p style="color: rgba(245,242,235,0.85);">Seus canais conectados. Sua IA preenchendo o CRM e organizando o funil. Seu atendimento rodando com follow-ups automáticos. <strong style="color: var(--cta-on-dark);">Você focado em conversar e fechar vendas, não em caçar informação.</strong></p>
-        </div>
-    </section>
+<!-- NICHOS -->
+<section class="nichos" aria-labelledby="nichos-title">
+  <div class="container">
+    <h2 id="nichos-title">A CAPI CRM fala a língua do seu negócio:</h2>
+    <div class="nicho-grid">
+      <a href="corretores.html" class="card-nicho">🏠 Corretores e imobiliárias</a>
+      <a href="saude.html" class="card-nicho">🩺 Clínicas e saúde</a>
+      <a href="diagnostico.html" class="card-nicho">💬 Meu nicho não está aqui</a>
+    </div>
+  </div>
+</section>
 
-    <!-- O que você recebe -->
-    <section>
-        <div class="container">
-            <h2>O que você recebe</h2>
-            <div class="grid-2">
-                <div class="card-feature">
-                    <h3>Central de conversas unificada</h3>
-                    <p>Todas as mensagens de WhatsApp, Instagram, chat do site e email aparecem em uma única tela. Sua equipe não precisa mais alternar entre aplicativos.</p>
-                </div>
-                <div class="card-feature">
-                    <h3>Agente de atendimento com IA</h3>
-                    <p>Responde perguntas comuns, qualifica leads identificando intenção de compra e atualiza o cadastro no CRM com dados relevantes, encaminhando conversas prontas para sua equipe fechar.</p>
-                </div>
-                <div class="card-feature">
-                    <h3>CRM completo para vendas</h3>
-                    <p>Cada lead vira um registro com histórico de conversas, etapa no funil e próximas ações. A IA ajuda a manter esses dados atualizados à medida que as conversas acontecem.</p>
-                </div>
-                <div class="card-feature">
-                    <h3>Funil de conversão visual</h3>
-                    <p>Veja quantos leads estão em cada etapa: novo contato, em negociação, proposta enviada, fechamento. Identifique gargalos e ajuste sua estratégia.</p>
-                </div>
-                <div class="card-feature">
-                    <h3>Automações programáveis</h3>
-                    <p>Crie sequências automáticas: envie lembretes após 24h sem resposta, mova leads entre etapas, dispare mensagens de boas-vindas. Trabalha sozinho 24/7.</p>
-                </div>
-                <div class="card-feature">
-                    <h3>Relatórios de desempenho</h3>
-                    <p>Acompanhe volume de conversas, tempo médio de resposta, taxa de conversão por canal, leads gerados e vendas fechadas. Dados atualizados em tempo real.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+<!-- DOR -->
+<section class="dor" aria-labelledby="dor-title">
+  <div class="container" style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;">
+    <div>
+      <h2 id="dor-title">Por que o seu atendimento atual está travando seu crescimento?</h2>
+      <ul class="lista-dor">
+        <li>❌ <strong>O Caos da Planilha + Zap</strong> — lead cai no limbo, você perde tempo digitando o que já falou e não tem como saber quantas vendas escaparam.</li>
+        <li>❌ <strong>CRMs Tradicionais Complexos</strong> — feitos para grandes times. Exigem semanas de configuração e te obrigam a virar "operador de software".</li>
+      </ul>
+    </div>
+    <div class="dor-visual">
+      <div class="dor-card">
+        <strong>Sistema sobrecarregado</strong>
+        <span>Diagnóstico típico</span>
+        <ul>
+          <li>Lead esperando há 4h <span>Sem resposta</span></li>
+          <li>Follow-up não enviado <span>Cliente perdido</span></li>
+          <li>Equipe sobrecarregada <span>Tempo médio: 3h</span></li>
+          <li>"Já perguntei isso 3 vezes..." <span>Cliente frustrado</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- Como funciona -->
-    <section id="como-funciona" style="background: var(--bg-tint);">
-        <div class="container">
-            <h2>Como a CAPI CRM trabalha por você</h2>
-            <p class="sub">A CAPI CRM integra seus canais, usa IA para manter o CRM em dia e automatiza partes do fluxo de vendas, para que sua equipe foque onde faz mais diferença: nas conversas.</p>
-            
-            <div class="steps">
-                <div class="step">
-                    <span>01</span>
-                    <h3>Seus canais conectados</h3>
-                    <p>Mensagens unificadas de múltiplos canais em um único painel. Cada novo contato vira um registro no CRM sem esforço manual.</p>
-                </div>
-                <div class="step">
-                    <span>02</span>
-                    <h3>IA treinada no seu negócio</h3>
-                    <p>A IA aprende seus produtos, preços, objeções mais comuns e forma de falar. A partir disso, extrai dados das conversas e preenche os campos importantes do CRM e do funil.</p>
-                </div>
-                <div class="step">
-                    <span>03</span>
-                    <h3>Atendimento automático funcionando</h3>
-                    <p>Respostas instantâneas, leads qualificados e fluxos de follow-up disparando sozinhos. Você acompanha o funil em tempo real e intervém quando faz diferença.</p>
-                </div>
-                <div class="step">
-                    <span>04</span>
-                    <h3>Você vendendo mais</h3>
-                    <p>Sua equipe recebe leads quentes, com histórico e contexto organizados. Menos tempo alimentando sistema, mais tempo conversando e fechando negócios.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+<!-- SOLUÇÃO -->
+<section class="solucao" id="solucoes" aria-labelledby="solucao-title">
+  <div class="container">
+    <h2 id="solucao-title">O JEITO CAPI CRM</h2>
+    <p>
+      ✅ <strong>Atendimento que Vende.</strong> Nativo do WhatsApp. A inteligência organiza o funil e distribui os leads automaticamente. Você só foca no que importa: fechar a venda.
+    </p>
+  </div>
+</section>
 
-    <!-- Onboarding e Vídeo -->
-    <section class="onboarding-video">
-        <div class="container">
-            <h2>Onboarding guiado e fluxos feitos para o seu jeito de vender</h2>
-            <p>Você não precisa descobrir tudo sozinho. No onboarding, montamos junto com você os fluxos de atendimento e vendas, os campos essenciais do CRM e os modelos de mensagens que fazem sentido para o seu jeito de falar.</p>
-            <p>Em seguida, ajustamos a inteligência artificial para preencher o CRM do jeito que sua operação precisa. À medida que você usa a plataforma, revisamos seus fluxos, afinamos automações e simplificamos mensagens para manter tudo acessível, rápido e fácil de entender.</p>
-            <a href="diagnostico.html" class="btn-secondary">Quero configurar meu fluxo com ajuda da CAPI CRM</a>
-            
-            <h2 style="margin-top: 4rem;">Veja a CAPI CRM em ação em poucos minutos</h2>
-            <p>Assista a uma demonstração rápida e veja como a IA preenche o CRM, organiza o funil e ajuda sua equipe a responder mais rápido sem burocracia.</p>
-<div class="video-wrapper">
-  <iframe width="560" height="315" src="https://www.youtube.com/embed/i3TYsIFWGhA?si=qyhQjFkZa0mYppyI" title="CAPI CRM - Demonstração" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</div>
-        </div>
-    </section>
+<!-- PILARES -->
+<section aria-labelledby="pilares-title">
+  <div class="container text-center">
+    <h2 id="pilares-title">Um sistema completo para vender mais — sem perder nenhum contato pelo caminho</h2>
+    <p class="sub">Quatro pilares integrados que tiram o peso operacional da sua equipe e transformam atendimento em vendas previsíveis.</p>
+    <div class="grid-4">
+      <article class="card-feature">
+        <h3>💬 Centralize conversas</h3>
+        <p>Unifique o WhatsApp e os canais do seu plano em um só painel. Cada mensagem nova já cria o contato certo no CRM, sem digitação manual.</p>
+      </article>
+      <article class="card-feature">
+        <h3>🗂️ Organização automática</h3>
+        <p>O Motor UAI ajuda a preencher os dados do funil a partir das conversas, mantendo o histórico sempre atualizado.</p>
+      </article>
+      <article class="card-feature">
+        <h3>⚡ Distribuição Inteligente</h3>
+        <p>Regras automáticas enviam o lead para o atendente certo na hora. Fim da sobrecarga e da demora na primeira resposta.</p>
+      </article>
+      <article class="card-feature">
+        <h3>🤖 IA com o seu Tom de Voz</h3>
+        <p>Configure o agente de atendimento com o seu jeito de falar (modo livre ou estruturado). Ele qualifica e você assume para fechar.</p>
+      </article>
+    </div>
+  </div>
+</section>
 
-    <!-- CTA Intermediário (Print 1) -->
-    <section class="dor" style="padding: 3rem 0;">
-        <div class="container" style="text-align: center;">
-            <h2 style="color: #F5F2EB; text-align: center;">CAPI CRM não é mais um chatbot.</h2>
-            <p style="color: var(--cta-on-dark); font-weight: 600; max-width: 700px; margin: 1rem auto 0; text-align: center;">Automatize tarefas repetitivas e entregue à sua equipe leads com contexto, histórico e próximo passo definido.</p>
-        </div>
-    </section>
-    
-    <!-- Planos -->
-    <section id="planos">
-        <div class="container">
-            <h2>Escolha seu plano</h2>
-            <p class="sub">Crescimento planejado. Transparência total. Sem surpresas.</p>
-            
-            <div class="grid-3">
-                <!-- Solo -->
-                <div class="card-plano">
-                    <h3>Solo</h3>
-                    <p class="desc">Para começar com o essencial, sem caos.</p>
-                    <div class="preco">R$ 197<span>/mês</span></div>
-                    <ul class="lista-planos">
-                        <li>✔ Teste gratuito de 7 dias com 1 usuário e 1 canal.</li>
-                        <li>✔ CRM com funil de vendas e central de conversas integrada ao WhatsApp.</li>
-                        <li>✔ Automações simples de configurar para follow-ups e lembretes.</li>
-                        <li>✔ Agente IA para responder dúvidas e preencher campos do CRM.</li>
-                        <li>✔ Cadência básica para nunca perder o fio da meada.</li>
-                        <li>✔ Contatos e mensagens ilimitados.</li>
-                        <li>✔ Suporte por e-mail e WhatsApp com SLA de até 24h úteis.</li>
-                        <li style="color: var(--text-soft); font-size: 0.85rem;">＋ Expansível: +1 usuário adicional (R$ 147).</li>
-                    </ul>
-                    <a href="http://app.capicrm.ia.br/enrollment/new?product=CAPI+Solo" class="btn-secondary" style="width:100%; text-align:center; box-sizing:border-box;">Escolher Solo</a>
-                </div>
-                
-                <!-- Pro -->
-                <div class="card-plano destaque">
-                    <span class="badge-destaque">Mais escolhido</span>
-                    <h3>Pro</h3>
-                    <p class="desc">Para times que querem acelerar vendas.</p>
-                    <div class="preco">R$ 597<span>/mês</span></div>
-                    <ul class="lista-planos">
-                        <li>✔ Tudo do plano Solo.</li>
-                        <li>✔ 3 usuários e 2 canais incluídos.</li>
-                        <li>✔ Conversões avançadas e etapas de funil avançadas.</li>
-                        <li>✔ Relatórios estratégicos e acompanhamento de implementação.</li>
-                        <li>✔ Suporte prioritário no WhatsApp.</li>
-                        <li>✔ Agente IA (Motor UAI) como adicional por R$ 697.</li>
-                        <li>✔ Gestão de redes sociais como adicional por R$ 97.</li>
-                        <li style="color: var(--text-soft); font-size: 0.85rem;">＋ Expansível: +2 usuários adicionais (R$ 147 cada).</li>
-                    </ul>
-                    <a href="http://app.capicrm.ia.br/enrollment/new?product=CAPI+Pro" class="btn-primary" style="width:100%; text-align:center; box-sizing:border-box;">Escolher Pro</a>
-                </div>
+<!-- O QUE VOCÊ RECEBE -->
+<section aria-labelledby="recebe-title">
+  <div class="container">
+    <h2 id="recebe-title" class="text-center">O que você recebe</h2>
+    <div class="grid-3" style="margin-top:2rem;">
+      <article class="card-feature">
+        <h3>Central de conversas unificada</h3>
+        <p>Central de conversas do WhatsApp e dos canais incluídos no seu plano, com histórico organizado no CRM, em uma única tela.</p>
+      </article>
+      <article class="card-feature">
+        <h3>Agente de atendimento com IA</h3>
+        <p>Responde perguntas comuns, qualifica leads identificando intenção de compra e atualiza o cadastro no CRM com dados relevantes, encaminhando conversas prontas para sua equipe fechar.</p>
+      </article>
+      <article class="card-feature">
+        <h3>CRM completo para vendas</h3>
+        <p>Cada lead vira um registro com histórico de conversas, etapa no funil e próximas ações. A IA ajuda a manter esses dados atualizados à medida que as conversas acontecem.</p>
+      </article>
+      <article class="card-feature">
+        <h3>Funil de conversão visual</h3>
+        <p>Veja quantos leads estão em cada etapa: novo contato, em negociação, proposta enviada, fechamento. Identifique gargalos e ajuste sua estratégia.</p>
+      </article>
+      <article class="card-feature">
+        <h3>Automações programáveis</h3>
+        <p>Crie sequências automáticas: envie lembretes após 24h sem resposta, mova leads entre etapas, dispare mensagens de boas-vindas. Trabalha sozinho, dia e noite.</p>
+      </article>
+      <article class="card-feature">
+        <h3>Relatórios de desempenho</h3>
+        <p>Acompanhe volume de conversas, tempo médio de resposta, taxa de conversão por canal, leads gerados e vendas fechadas. Dados atualizados ao longo do dia.</p>
+      </article>
+    </div>
+  </div>
+</section>
 
-                <!-- Escala -->
-                <div class="card-plano">
-                    <h3>Escala</h3>
-                    <p class="desc">Para operações que precisam de mais fôlego.</p>
-                    <div class="preco">R$ 1.197<span>/mês</span></div>
-                    <ul class="lista-planos">
-                        <li>✔ Tudo do plano Pro.</li>
-                        <li>✔ 5 usuários e 3 canais incluídos.</li>
-                        <li>✔ Agente IA (Motor UAI) incluído — qualifica e preenche o CRM sozinho.</li>
-                        <li>✔ Gestão de redes sociais incluída.</li>
-                        <li>✔ Treinamento e ajustes de IA sob medida para o seu time.</li>
-                        <li>✔ Café mensal de resultados (acompanhamento estratégico).</li>
-                        <li>✔ Expansão conforme o time cresce.</li>
-                    </ul>
-                    <a href="http://app.capicrm.ia.br/enrollment/new?product=CAPI+Escala" class="btn-secondary" style="width:100%; text-align:center; box-sizing:border-box;">Escolher Escala</a>
-                </div>
-            </div>
-            
-            <p style="text-align: center; margin-top: 2rem; color: var(--text-soft); font-size: 0.9rem;">Todos os planos incluem contatos e mensagens. • Você começa simples. O crescimento acontece no seu ritmo.</p>
+<!-- COMO FUNCIONA -->
+<section id="como-funciona" aria-labelledby="como-title">
+  <div class="container">
+    <h2 id="como-title" class="text-center">Como a CAPI CRM trabalha por você</h2>
+    <p class="sub">A CAPI CRM integra seus canais, usa IA para manter o CRM em dia e automatiza partes do fluxo de vendas, para que sua equipe foque onde faz mais diferença: nas conversas.</p>
+    <div class="steps">
+      <div class="step">
+        <span>01</span>
+        <h3>Seus canais conectados</h3>
+        <p>Mensagens unificadas de múltiplos canais em um único painel. Cada novo contato vira um registro no CRM sem esforço manual.</p>
+      </div>
+      <div class="step">
+        <span>02</span>
+        <h3>IA treinada no seu negócio</h3>
+        <p>A IA aprende seus produtos, preços, objeções mais comuns e forma de falar. A partir disso, extrai dados das conversas e preenche os campos importantes do CRM e do funil.</p>
+      </div>
+      <div class="step">
+        <span>03</span>
+        <h3>Atendimento automático funcionando</h3>
+        <p>Respostas rápidas, leads qualificados e fluxos de follow-up disparando sozinhos. Você acompanha o funil e intervém quando faz diferença.</p>
+      </div>
+      <div class="step">
+        <span>04</span>
+        <h3>Você vendendo mais</h3>
+        <p>Sua equipe recebe leads quentes, com histórico e contexto organizados. Menos tempo alimentando sistema, mais tempo conversando e fechando negócios.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-            <!-- Add-ons -->
-            <h3 style="text-align: center; margin-top: 3rem; font-family: 'Sora', sans-serif;">Adicionais</h3>
-            <p style="text-align: center; color: var(--text-soft); margin-bottom: 1rem;">Personalize a CAPI CRM conforme sua operação cresce.</p>
-            <div class="grid-add-ons">
-                <div><strong>Usuário adicional</strong>+R$ 147<br><span style="font-size:0.8rem; color:var(--text-soft);">Limite: +1 Solo • +2 Pro</span></div>
-                <div><strong>Canal adicional</strong>+R$ 97</div>
-                <div><strong>Agente IA (só Pro)</strong>R$ 697</div>
-                <div><strong>Redes sociais (só Pro)</strong>R$ 97</div>
-            </div>
-            <div style="text-align: center; margin-top: 1rem;">
-                <a href="diagnostico.html" class="btn-text">Precisa de algo sob medida? Fale com a gente →</a>
-            </div>
-        </div>
-    </section>
+<!-- ONBOARDING -->
+<section class="onboarding-video" aria-labelledby="onboarding-title">
+  <div class="container">
+    <h2 id="onboarding-title">Onboarding guiado e fluxos feitos para o seu jeito de vender</h2>
+    <p>Você não precisa descobrir tudo sozinho. No onboarding, montamos junto com você os fluxos de atendimento e vendas, os campos essenciais do CRM e os modelos de mensagens que fazem sentido para o seu jeito de falar.</p>
+    <p>Em seguida, ajustamos a inteligência artificial para preencher o CRM do jeito que sua operação precisa. À medida que você usa a plataforma, revisamos seus fluxos, afinamos automações e simplificamos mensagens para manter tudo acessível, rápido e fácil de entender.</p>
+    <a href="diagnostico.html" class="btn-primary">Quero configurar meu fluxo com ajuda da CAPI CRM</a>
+  </div>
+</section>
 
-    <!-- Segurança -->
-    <section class="seguranca">
-        <div class="container">
-            <h2>Segurança e conformidade</h2>
-            <div class="grid-2">
-                <div class="card-feature">
-                    <h3>🔒 LGPD e dados</h3>
-                    <p>Seus dados e os de seus clientes são tratados conforme a Lei Geral de Proteção de Dados. Você é o controlador; nós somos operadores. Exportação e eliminação de dados disponíveis a qualquer momento.</p>
-                </div>
-                <div class="card-feature">
-                    <h3>🔐 Criptografia e backups</h3>
-                    <p>Dados criptografados em trânsito (HTTPS) e em repouso. Backups diários automáticos com retenção de 30 dias. Infraestrutura em data centers brasileiros.</p>
-                </div>
-                <div class="card-feature">
-                    <h3>✅ API oficial do WhatsApp</h3>
-                    <p>Integração via Meta Business Platform oficial. Sem risco de banimento por uso de WhatsApp não-oficial. Sua conta comercial protegida.</p>
-                </div>
-                <div class="card-feature">
-                    <h3> Conformidade</h3>
-                    <p>Termos de Uso, Política de Privacidade e Declaração de Acessibilidade publicados. Suporte humano por WhatsApp e e-mail com SLA definido por plano.</p>
-                </div>
-            </div>
-            <p style="text-align: center; margin-top: 2rem; color: var(--text-soft); font-size: 0.9rem;">Dúvidas sobre segurança? <a href="mailto:contato@capicrm.ia.br" style="color: var(--brand-primary);">Fale conosco</a></p>
-        </div>
-    </section>
+<!-- VÍDEO -->
+<section aria-labelledby="video-title">
+  <div class="container">
+    <h2 id="video-title" class="text-center">Veja a CAPI CRM em ação em poucos minutos</h2>
+    <p class="sub">Assista a uma demonstração rápida e veja como a IA preenche o CRM, organiza o funil e ajuda sua equipe a responder mais rápido sem burocracia.</p>
+    <div class="video-wrapper">
+      <iframe
+        src="https://www.youtube.com/embed/i3TYsIFWGhA"
+        title="Demonstração da CAPI CRM — como a IA preenche o CRM e organiza o funil"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen
+        loading="lazy"></iframe>
+    </div>
+    <p class="text-center" style="margin-top:2rem;">
+      <strong>CAPI CRM não é mais um chatbot.</strong><br>
+      Automatize tarefas repetitivas e entregue à sua equipe leads com contexto, histórico e próximo passo definido.
+    </p>
+  </div>
+</section>
 
-    <!-- CTA Final -->
-    <section class="cta-final">
-        <div class="container">
-            <h2>Comece a vender melhor hoje –<br>sem sobrecarregar seu time.</h2>
-            <p>Ative sua operação em minutos e deixe a IA cuidar do CRM e do funil para você.</p>
-            <a href="diagnostico.html" class="btn-primary" data-umami-event="cta_diagnostico" data-umami-event-origem="footer">Agendar diagnóstico gratuito</a>
-        </div>
-    </section>
+<!-- PLANOS -->
+<section id="planos" aria-labelledby="planos-title">
+  <div class="container">
+    <h2 id="planos-title" class="text-center">Escolha seu plano</h2>
+    <p class="sub">Crescimento planejado. Transparência total. Sem surpresas.</p>
+    <div class="grid-3">
 
-    <!-- FOOTER -->
-    <footer class="site-footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div>
-                    <h4>CAPI CRM.</h4>
-                    <p>Plataforma completa de atendimento e vendas com inteligência artificial para empresas que querem crescer.</p>
-                    <div class="social-icons" style="display: flex; gap: 0.75rem; margin-top: 1rem;">
-    <a href="https://linkedin.com/company/capicrm" target="_blank" aria-label="LinkedIn" style="color: rgba(245,242,235,0.7); transition: color 0.2s;">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-    </a>
-    <a href="https://instagram.com/capicrm.ia.br" target="_blank" aria-label="Instagram" style="color: rgba(245,242,235,0.7); transition: color 0.2s;">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-    </a>
-    <a href="https://bsky.app/profile/capicrm.ia.br" target="_blank" aria-label="BlueSky" style="color: rgba(245,242,235,0.7); transition: color 0.2s;">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.78 2.617 3.6 3.477 6.156 3.164-3.69.54-6.93 2.34-3.45 7.41 3.84 5.61 5.24-1.21 5.676-3.47.043.22.043.77.043.99 0 2.29-.59 5.73 2.95 5.73s2.95-3.44 2.95-5.73c0-.22 0-.77.043-.99.436 2.26 1.836 9.08 5.676 3.47 3.48-5.07.24-6.87-3.45-7.41 2.556.313 5.376-.547 6.156-3.164.246-.829.624-5.789.624-6.479 0-.688-.139-1.86-.902-2.203-.659-.299-1.664-.621-4.3 1.24C16.046 4.747 13.087 8.686 12 10.8z"/></svg>
-    </a>
-</div>
-                </div>
-                <div>
-                    <h4>Navegação</h4>
-                    <a href="#solucoes">Soluções</a>
-                    <a href="#como-funciona">Como funciona</a>
-                    <a href="#planos">Planos</a>
-                    <a href="diagnostico.html">Contato</a>
-                </div>
-                <div>
-                    <h4>Institucional</h4>
-                    <a href="/termos-de-uso.html">Termos de Uso</a>
-                    <a href="/politica-de-privacidade.html">Política de Privacidade</a>
-                    <a href="/acessibilidade.html">Acessibilidade</a>
-                </div>
-                <div>
-                    <h4>Novidades</h4>
-                    <p>Receba atualizações sobre o produto.</p>
-                    <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Obrigado por assinar!');">
-                        <input type="email" placeholder="Digite seu e-mail" required>
-                        <button type="submit">Assinar</button>
-                    </form>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>© 2027 CAPI CRM. Todos os direitos reservados. • CNPJ: 58.345.111/0001-10<br>Feito com <span id="mineiro-icon">💜</span> em Minas Gerais</p>
-                <a href="#top">Voltar ao topo ↑</a>
-            </div>
-        </div>
-    </footer>
+      <!-- SOLO (Opção A aplicada) -->
+      <div class="card-plano">
+        <h3>Solo</h3>
+        <p class="desc">Para começar com o essencial, sem caos.</p>
+        <div class="preco">R$ 197<span>/mês</span></div>
+        <ul class="lista-planos">
+          <li>✔ Teste gratuito de 7 dias com 1 usuário e 1 canal.</li>
+          <li>✔ CRM com funil de vendas e central de conversas integrada ao WhatsApp.</li>
+          <li>✔ Automações simples de configurar para follow-ups e lembretes.</li>
+          <li>✔ Agente IA básico para responder dúvidas frequentes e preencher campos do CRM.</li>
+          <li>✔ Cadência básica para nunca perder o fio da meada.</li>
+          <li>✔ Contatos ilimitados. Conversas e agente IA conforme o plano contratado; custos de mensagens da Meta podem variar por volume.</li>
+          <li>✔ Suporte por e-mail e WhatsApp com SLA de até 24h úteis.</li>
+          <li>＋ Expansível: +1 usuário adicional (R$ 147).</li>
+        </ul>
+        <a href="https://app.capicrm.ia.br/enrollment/new?product=CAPI+Solo" class="btn-secondary" style="width:100%;text-align:center;">Escolher Solo</a>
+      </div>
 
-    <!-- WhatsApp Flutuante -->
-    <a href="https://wa.me/5531992488696" class="whats-flutuante" target="_blank" aria-label="Fale conosco no WhatsApp">
-        💬
-    </a>
+      <!-- PRO (Opção A aplicada) -->
+      <div class="card-plano destaque">
+        <span class="badge-destaque">Mais escolhido</span>
+        <h3>Pro</h3>
+        <p class="desc">Para times que querem acelerar vendas.</p>
+        <div class="preco">R$ 597<span>/mês</span></div>
+        <ul class="lista-planos">
+          <li>✔ Tudo do plano Solo.</li>
+          <li>✔ 3 usuários e 2 canais incluídos.</li>
+          <li>✔ Conversões avançadas e etapas de funil avançadas.</li>
+          <li>✔ Relatórios estratégicos e acompanhamento de implementação.</li>
+          <li>✔ Suporte prioritário no WhatsApp.</li>
+          <li>✔ Motor UAI avançado como adicional por R$ 697 — qualificação completa e fluxos sob medida.</li>
+          <li>✔ Gestão de redes sociais como adicional por R$ 97.</li>
+          <li>＋ Expansível: +2 usuários adicionais (R$ 147 cada).</li>
+        </ul>
+        <a href="https://app.capicrm.ia.br/enrollment/new?product=CAPI+Pro" class="btn-primary" style="width:100%;text-align:center;">Escolher Pro</a>
+      </div>
 
-    <script src="main.js"></script>
+      <!-- ESCALA -->
+      <div class="card-plano">
+        <h3>Escala</h3>
+        <p class="desc">Para operações que precisam de mais fôlego.</p>
+        <div class="preco">R$ 1.197<span>/mês</span></div>
+        <ul class="lista-planos">
+          <li>✔ Tudo do plano Pro.</li>
+          <li>✔ 5 usuários e 3 canais incluídos.</li>
+          <li>✔ Agente IA (Motor UAI) incluído — qualifica e preenche o CRM sozinho.</li>
+          <li>✔ Gestão de redes sociais incluída.</li>
+          <li>✔ Treinamento e ajustes de IA sob medida para o seu time.</li>
+          <li>✔ Café mensal de resultados (acompanhamento estratégico).</li>
+          <li>✔ Expansão conforme o time cresce.</li>
+        </ul>
+        <a href="https://app.capicrm.ia.br/enrollment/new?product=CAPI+Escala" class="btn-secondary" style="width:100%;text-align:center;">Escolher Escala</a>
+      </div>
+    </div>
+
+    <p class="text-center" style="margin-top:2rem;color:var(--text-soft);">
+      Todos os planos incluem contatos ilimitados; conversas e custos da Meta conforme o plano contratado. • Você começa simples. O crescimento acontece no seu ritmo.
+    </p>
+
+    <!-- ADICIONAIS (Opção A aplicada) -->
+    <h3 class="text-center" style="margin-top:3rem;font-family:'Sora',sans-serif;color:var(--heading);">Adicionais</h3>
+    <p class="sub">Personalize a CAPI CRM conforme sua operação cresce.</p>
+    <div class="grid-add-ons">
+      <div><strong>Usuário adicional</strong>+R$ 147<br><small>Limite: +1 Solo • +2 Pro</small></div>
+      <div><strong>Canal adicional</strong>+R$ 97</div>
+      <div><strong>Motor UAI avançado (só Pro)</strong>R$ 697</div>
+      <div><strong>Redes sociais (só Pro)</strong>R$ 97</div>
+    </div>
+    <p class="text-center" style="margin-top:2rem;">
+      <a href="diagnostico.html" class="btn-text">Precisa de algo sob medida? Fale com a gente →</a>
+    </p>
+  </div>
+</section>
+
+<!-- SEGURANÇA -->
+<section class="seguranca" aria-labelledby="seguranca-title">
+  <div class="container">
+    <h2 id="seguranca-title" class="text-center">Segurança e conformidade</h2>
+    <div class="grid-4" style="margin-top:2rem;">
+      <article class="card-feature">
+        <h3>🔒 LGPD e dados</h3>
+        <p>Seus dados e os de seus clientes são tratados conforme a Lei Geral de Proteção de Dados. Você é o controlador; nós somos operadores. Exportação e eliminação de dados mediante solicitação.</p>
+      </article>
+      <article class="card-feature">
+        <h3>🔐 Criptografia e backups</h3>
+        <p>Dados criptografados em trânsito (HTTPS) e em repouso. Backups automáticos e infraestrutura em nuvem.</p>
+      </article>
+      <article class="card-feature">
+        <h3>✅ API oficial do WhatsApp</h3>
+        <p>Integração via Meta Business Platform oficial, o canal recomendado pela Meta para uso comercial — bem mais seguro que WhatsApp não-oficial.</p>
+      </article>
+      <article class="card-feature">
+        <h3>📋 Conformidade</h3>
+        <p>Termos de Uso, Política de Privacidade e Declaração de Acessibilidade publicados. Suporte humano por WhatsApp e e-mail com SLA definido por plano.</p>
+      </article>
+    </div>
+    <p class="text-center" style="margin-top:2rem;">
+      Dúvidas sobre segurança? <a href="mailto:contato@capicrm.ia.br" class="btn-text">Fale conosco</a>
+    </p>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final" aria-labelledby="cta-final-title">
+  <div class="container">
+    <h2 id="cta-final-title">Comece a vender melhor hoje — sem sobrecarregar seu time.</h2>
+    <p>Ative sua operação em minutos e deixe a IA cuidar do CRM e do funil para você.</p>
+    <a href="diagnostico.html" class="btn-primary">Agendar diagnóstico gratuito</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>CAPI CRM.</h4>
+        <p>Plataforma completa de atendimento e vendas com inteligência artificial para empresas que querem crescer.</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <a href="#solucoes">Soluções</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#planos">Planos</a>
+        <a href="diagnostico.html">Contato</a>
+      </div>
+      <div>
+        <h4>Institucional</h4>
+        <a href="/termos-de-uso.html">Termos de Uso</a>
+        <a href="/politica-de-privacidade.html">Política de Privacidade</a>
+        <a href="/acessibilidade.html">Acessibilidade</a>
+      </div>
+      <div>
+        <h4>Novidades</h4>
+        <p>Receba atualizações sobre o produto.</p>
+        <form class="newsletter-form" aria-label="Formulário de newsletter">
+          <input type="email" placeholder="Seu e-mail" aria-label="Seu e-mail" required>
+          <button type="submit">Assinar</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2027 CAPI CRM. Todos os direitos reservados. • CNPJ: 58.345.111/0001-10</p>
+      <p>Feito com 💜 em Minas Gerais <span id="mineiro-icon"></span></p>
+    </div>
+  </div>
+  <a href="#top" class="btn-text" style="display:block;text-align:center;margin-top:1rem;">Voltar ao topo ↑</a>
+</footer>
+
+<!-- WHATSAPP FLUTUANTE -->
+<a href="https://wa.me/5531992488696" class="whats-flutuante" aria-label="Falar no WhatsApp" target="_blank" rel="noopener">
+  💬
+</a>
+
+<!-- SCRIPTS -->
+<script src="main.js" defer></script>
 </body>
 </html>
