@@ -1,26 +1,3 @@
-/* ============================================
-   SELO "EXEMPLO ILUSTRATIVO" NO MOCKUP
-============================================ */
-.mockup-badge-ilustrativo {
-  display: inline-block;
-  background: var(--bg-tint);
-  color: var(--text-soft);
-  font-size: 0.7rem;
-  font-weight: 600;
-  padding: 0.2rem 0.6rem;
-  border-radius: 4px;
-  border: 1px solid var(--border-soft);
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  margin-left: auto;
-}
-
-@media (max-width: 768px) {
-  .mockup-badge-ilustrativo {
-    font-size: 0.65rem;
-    padding: 0.15rem 0.5rem;
-  }
-}
 
 /* Dark mode */
 body.dark .mockup-badge-ilustrativo {
@@ -647,4 +624,36 @@ body.dark .radio-option label {
     .btn-primary, .btn-secondary { width: 100%; text-align: center; box-sizing: border-box; }
     .dor .container { grid-template-columns: 1fr !important; }
     .mockup-stats { flex-direction: column; gap: 1rem; }
+}
+
+
+/* ============================================
+   SELO "EXEMPLO ILUSTRATIVO" NO MOCKUP (P1-1)
+============================================ */
+.mockup-badge-ilustrativo {
+  display: inline-block;
+  background: var(--bg-tint);
+  color: var(--text-soft);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-soft);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin-left: auto;
+}
+
+@media (max-width: 768px) {
+  .mockup-badge-ilustrativo {
+    font-size: 0.65rem;
+    padding: 0.15rem 0.5rem;
+  }
+}
+
+/* Dark mode */
+body.dark .mockup-badge-ilustrativo {
+  background: rgba(245,242,235,0.06);
+  border-color: #3D3D3D;
+  color: rgba(245,242,235,0.6);
 }
