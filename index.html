@@ -1,481 +1,335 @@
-<!doctype html>
-<html lang="pt-BR"><head><script data-rogue-preview-selo="1">(function(c){"use strict";try{
-var w=window,d=document;if(w.__rogueMarca)return;w.__rogueMarca=1;if(navigator.webdriver)return;
-var lg=(d.documentElement.getAttribute("lang")||navigator.language||"pt").toLowerCase(),pt=lg.indexOf("en")!==0;
-var T=pt?{feito:"Feito com",crie:"Crie o seu grátis",tirar:"Tirar a marca",rot:"Feito com Rogue. Crie o seu grátis.",rotE:"Tirar a marca da Rogue"}:{feito:"Made with",crie:"Make yours free",tirar:"Remove badge",rot:"Made with Rogue. Make yours free.",rotE:"Remove the Rogue badge"};
-var F='Geist,"Geist Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif';
-var svg=function(vb,tr,cl){return'<svg class="'+cl+'" viewBox="'+vb+'" aria-hidden="true" focusable="false">'+tr.map(function(p){return'<path d="'+p+'"/>'}).join("")+"</svg>"};
-var fixa=function(el,css){el.style.cssText=css.split(";").filter(Boolean).map(function(r){return r+" !important"}).join(";")};
-var BASE="all:initial;position:fixed;display:block;visibility:visible;opacity:1;margin:0;padding:0;border:0;width:auto;height:auto;max-width:none;max-height:none;min-width:0;min-height:0;clip-path:none;filter:none;float:none;";
-var editor=false;try{if(w.top!==w.self){var an=location.ancestorOrigins;editor=an&&an.length?an[0]===c.app:(d.referrer||"").indexOf(c.app+"/")===0}}catch(e){}
-var depois=function(fn,ms){var vai=function(){setTimeout(fn,ms)};if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",vai,{once:true});else vai()};
-
-var CSS=":host{all:initial}"
-+"a{all:unset;box-sizing:border-box;position:relative;display:grid;align-items:center;justify-items:start;height:34px;padding:0 14px 0 12px;border-radius:999px;background:#000;color:#fff;border:1px solid rgba(255,255,255,.16);box-shadow:0 1px 2px rgba(0,0,0,.28),0 10px 30px rgba(0,0,0,.2);font:500 12.5px/1 "+F+";letter-spacing:-.01em;cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent;opacity:0;transform:translateY(10px);transition:opacity .5s cubic-bezier(.2,.8,.2,1),transform .5s cubic-bezier(.2,.8,.2,1),border-color .3s}"
-+"a.on{opacity:1;transform:none}a:hover{border-color:rgba(255,255,255,.36)}a:focus-visible{outline:2px solid #fff;outline-offset:3px}"
-+".br{position:absolute;top:0;bottom:0;left:0;width:55%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.17),transparent);transform:translateX(-120%)}"
-+"a.on .br{animation:br 10s cubic-bezier(.4,0,.2,1) 2.2s infinite}@keyframes br{0%{transform:translateX(-120%)}13%,100%{transform:translateX(280%)}}"
-+".l{position:relative;grid-area:1/1;display:flex;align-items:center;gap:7px;white-space:nowrap;transition:transform .42s cubic-bezier(.2,.8,.2,1),opacity .3s}"
-+".b{transform:translateY(135%);opacity:0}a:hover .a,a:focus-visible .a{transform:translateY(-135%);opacity:0}a:hover .b,a:focus-visible .b{transform:none;opacity:1}"
-+".logo{display:block;height:11.5px;width:auto;fill:#fff}"
-+".seta{display:block;width:12px;height:12px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .42s cubic-bezier(.2,.8,.2,1)}a:hover .seta{transform:translateX(2px)}"
-+"@media (max-width:480px){a{height:30px;padding:0 12px 0 10px;font-size:11.5px}.logo{height:10.5px}}"
-+"@media (prefers-reduced-motion:reduce){a,.l,.seta{transition:none}a.on .br{animation:none}}@media print{a{display:none}}";
-
-var selo=function(){
-var h=d.createElement("rogue-selo");h.setAttribute("data-rogue-preview-selo","");
-var s=h.attachShadow({mode:"closed"});
-var alvo=editor?"#":c.site+"/?ref=selo&utm_source=selo&utm_medium=site&utm_campaign=feito-com-rogue";
-s.innerHTML="<style>"+CSS+"</style><a href=\""+alvo+"\""+(editor?"":" target=\"_blank\" rel=\"noopener\"")+" aria-label=\""+(editor?T.rotE:T.rot)+"\""+'><span class="br"></span><span class="l a">'+T.feito+svg(c.logo.viewBox,c.logo.tracos,"logo")+'</span><span class="l b">'+(editor?T.tirar:T.crie)+'<svg class="seta" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></svg></span></a>';
-var a=s.querySelector("a");
-if(editor)a.addEventListener("click",function(e){e.preventDefault();try{w.parent.postMessage({type:"rogue:tirar-marca",version:1},c.app)}catch(x){}});
-var lado="esq",baixo=16;
-var estilo=function(){return BASE+"z-index:2147483600;pointer-events:auto;"+(lado==="esq"?"left:16px;right:auto;":"right:16px;left:auto;")+"top:auto;bottom:max("+baixo+"px,env(safe-area-inset-bottom));transform:none"};
-var aplica=function(){fixa(h,estilo())};aplica();
-var ocupado=function(x,y){var topo=null,H=innerHeight,els=d.elementsFromPoint?d.elementsFromPoint(x,y):[];for(var i=0;i<els.length;i++){var n=els[i];if(n===h||n===d.documentElement||n===d.body)continue;while(n&&n!==d.body&&n!==d.documentElement){var cs=getComputedStyle(n),p=cs.position;if(p==="fixed"||p==="sticky"){var q=n.getBoundingClientRect();if(q.height<H*0.45&&Number(cs.opacity)>0.05)topo=topo===null?q.top:Math.min(topo,q.top);break}n=n.parentElement}}return topo};
-var canto=function(qual){var W=innerWidth,H=innerHeight,l=Math.max(a.getBoundingClientRect().width,120),xs=qual==="esq"?[18,16+l/2,14+l]:[W-18,W-16-l/2,W-14-l],t=null;for(var i=0;i<xs.length;i++)for(var j=0;j<2;j++){var o=ocupado(xs[i],H-18-j*18);if(o!==null)t=t===null?o:Math.min(t,o)}return t};
-var posiciona=function(){if(!h.isConnected)return;var esq=canto("esq");if(esq===null){lado="esq";baixo=16}else{var dir=canto("dir");if(dir===null){lado="dir";baixo=16}else{lado="esq";baixo=Math.min(Math.round(innerHeight*0.4),Math.max(16,Math.round(innerHeight-esq+12)))}}aplica()};
-var garante=function(){if(!h.isConnected){(d.body||d.documentElement).appendChild(h)}else{var cs=getComputedStyle(h);if(cs.display==="none"||cs.visibility!=="visible"||Number(cs.opacity)<0.99)aplica()}};
-(d.body||d.documentElement).appendChild(h);
-requestAnimationFrame(function(){requestAnimationFrame(function(){a.classList.add("on")})});
-try{new MutationObserver(garante).observe(d.documentElement,{childList:true});if(d.body)new MutationObserver(garante).observe(d.body,{childList:true});new MutationObserver(garante).observe(h,{attributes:true})}catch(x){}
-setInterval(garante,4000);
-posiciona();var rz;addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(posiciona,200)});[2500,6000,12000].forEach(function(ms){setTimeout(posiciona,ms)});
-};
-
-depois(selo,editor?500:1100);
-}catch(e){}})({"app":"https://app.rogueon.ai","site":"https://rogueon.ai","logo":{"viewBox":"0 0 83.1177 16","tracos":["M13.44 2.40001C13.44 1.95848 13.1054 1.60001 12.6933 1.60001H11.2C10.7879 1.60001 10.4533 1.24154 10.4533 0.800012C10.4533 0.358482 10.1188 1.16746e-05 9.70667 1.16746e-05H5.22667C4.81458 1.16746e-05 4.48 0.358482 4.48 0.800012C4.48 1.24154 4.14543 1.60001 3.73333 1.60001H2.24C1.8279 1.60001 1.49333 1.95848 1.49333 2.40001C1.49333 2.84154 1.15877 3.20001 0.746671 3.20001C0.334576 3.20001 0 3.55848 0 4.00001V12C0 12.4415 0.334576 12.8 0.746671 12.8C1.15877 12.8 1.49333 13.1585 1.49333 13.6C1.49333 14.0415 1.8279 14.4 2.24 14.4H3.73333C4.14543 14.4 4.48 14.7585 4.48 15.2C4.48 15.6415 4.81458 16 5.22667 16H9.70667C10.1188 16 10.4533 15.6415 10.4533 15.2C10.4533 14.7585 10.7879 14.4 11.2 14.4H12.6933C13.1054 14.4 13.44 14.0415 13.44 13.6C13.44 13.1585 13.7746 12.8 14.1867 12.8C14.5988 12.8 14.9333 12.4415 14.9333 12V4.00001C14.9333 3.55848 14.5988 3.20001 14.1867 3.20001C13.7746 3.20001 13.44 2.84154 13.44 2.40001ZM2.98667 12C2.98667 11.5585 3.32124 11.2 3.73333 11.2C4.14543 11.2 4.48 10.8415 4.48 10.4C4.48 9.95848 4.14543 9.60001 3.73333 9.60001C3.32124 9.60001 2.98667 9.24154 2.98667 8.80001C2.98667 8.35848 2.65209 8.00001 2.24 8.00001C1.8279 8.00001 1.49333 7.64154 1.49333 7.20001V5.60001C1.49333 5.15848 1.8279 4.80001 2.24 4.80001C2.65209 4.80001 2.98667 5.15848 2.98667 5.60001C2.98667 6.04154 3.32124 6.40001 3.73333 6.40001C4.14543 6.40001 4.48 6.75848 4.48 7.20001V8.80001C4.48 9.24154 4.81458 9.60001 5.22667 9.60001C5.63876 9.60001 5.97334 9.95848 5.97334 10.4C5.97334 10.8415 5.63876 11.2 5.22667 11.2C4.81458 11.2 4.48 11.5585 4.48 12C4.48 12.4415 4.14543 12.8 3.73333 12.8C3.32124 12.8 2.98667 12.4415 2.98667 12ZM13.44 6.40001V7.20001C13.44 7.64154 13.1054 8.00001 12.6933 8.00001C12.2812 8.00001 11.9467 8.35848 11.9467 8.80001C11.9467 9.24154 11.6121 9.60001 11.2 9.60001C10.7879 9.60001 10.4533 9.95848 10.4533 10.4C10.4533 10.8415 10.7879 11.2 11.2 11.2C11.6121 11.2 11.9467 11.5585 11.9467 12C11.9467 12.4415 11.6121 12.8 11.2 12.8C10.7879 12.8 10.4533 12.4415 10.4533 12C10.4533 11.5585 10.1188 11.2 9.70667 11.2C9.29457 11.2 8.96 10.8415 8.96 10.4C8.96 9.95848 9.29457 9.60001 9.70667 9.60001C10.1188 9.60001 10.4533 9.24154 10.4533 8.80001V7.20001C10.4533 6.75848 10.7879 6.40001 11.2 6.40001C11.6121 6.40001 11.9467 6.04154 11.9467 5.60001C11.9467 5.15848 12.2812 4.80001 12.6933 4.80001C13.1054 4.80001 13.44 5.15848 13.44 5.60001V6.40001Z","M19.524 15.0665V0.19813H24.1495C25.0563 0.19813 25.8521 0.377325 26.5322 0.740558C27.2171 1.09895 27.7477 1.60263 28.1239 2.24677C28.5001 2.8909 28.693 3.64642 28.693 4.51818C28.693 5.52555 28.4374 6.38763 27.9213 7.11409C27.4052 7.84056 26.7155 8.34424 25.8521 8.62999L28.8956 15.0665H26.5226L23.7637 8.89636H21.5739V15.0665H19.524ZM21.5691 7.04145H24.1447C24.873 7.04145 25.4615 6.81382 25.91 6.35857C26.3586 5.90331 26.5805 5.30277 26.5805 4.55693C26.5805 3.81109 26.3586 3.16696 25.91 2.7117C25.4663 2.25645 24.8778 2.02883 24.1447 2.02883H21.5691V7.04145Z","M37.5337 15.2703C36.6269 15.2703 35.8408 15.096 35.18 14.7521C34.5192 14.4083 34.0079 13.9046 33.6606 13.2556C33.3134 12.6066 33.1349 11.8366 33.1349 10.9551V4.31521C33.1349 3.41924 33.3085 2.64918 33.6606 2.00505C34.0127 1.36091 34.5192 0.862074 35.18 0.518213C35.8408 0.174352 36.6269 0 37.5337 0C38.4405 0 39.2411 0.174352 39.8971 0.518213C40.5531 0.862074 41.0547 1.36091 41.4068 2.00505C41.7589 2.64918 41.9325 3.41439 41.9325 4.29584V10.9551C41.9325 11.8366 41.7589 12.6066 41.4068 13.2556C41.0547 13.9094 40.5531 14.4083 39.8971 14.7521C39.2411 15.1008 38.455 15.2703 37.5337 15.2703ZM37.5337 13.4348C38.291 13.4348 38.8746 13.2168 39.2797 12.781C39.6849 12.3451 39.8875 11.7349 39.8875 10.9454V4.30553C39.8875 3.50641 39.6897 2.89134 39.2894 2.4603C38.889 2.03411 38.3054 1.82101 37.5337 1.82101C36.762 1.82101 36.1928 2.03411 35.7877 2.4603C35.3825 2.88649 35.18 3.50157 35.18 4.30553V10.9454C35.18 11.7349 35.3825 12.3451 35.7877 12.781C36.1928 13.2168 36.7765 13.4348 37.5337 13.4348Z","M51.3088 15.2703C50.402 15.2703 49.611 15.096 48.9357 14.7521C48.2605 14.4083 47.7396 13.9046 47.373 13.2556C47.0064 12.6018 46.8232 11.8366 46.8232 10.9551V4.31521C46.8232 3.41924 47.0064 2.64918 47.373 2.00505C47.7396 1.36091 48.2605 0.862074 48.9357 0.518213C49.611 0.174352 50.402 0 51.3088 0C52.2156 0 53.021 0.174352 53.6818 0.527899C54.3426 0.881446 54.8587 1.38029 55.2253 2.02442C55.5918 2.66855 55.7751 3.43377 55.7751 4.31521H53.7059C53.7059 3.5161 53.4937 2.90102 53.0789 2.46999C52.6593 2.04379 52.0709 1.8307 51.3136 1.8307C50.5564 1.8307 49.9631 2.03895 49.529 2.4603C49.0949 2.88165 48.8779 3.49188 48.8779 4.29584V10.9551C48.8779 11.7445 49.0949 12.3548 49.529 12.7907C49.9631 13.2265 50.5564 13.4445 51.3136 13.4445C52.0709 13.4445 52.6593 13.2265 53.0789 12.7907C53.4985 12.3548 53.7059 11.7445 53.7059 10.9551V9.22128H50.865V7.38574H55.7751V10.9503C55.7751 11.8172 55.5918 12.5776 55.2253 13.2314C54.8587 13.8852 54.3474 14.384 53.6818 14.7376C53.021 15.0911 52.23 15.2655 51.3088 15.2655V15.2703Z","M64.9203 15.2699C63.5119 15.2699 62.4315 14.8824 61.6743 14.1075C60.917 13.3326 60.536 12.272 60.536 10.9305V0.19813H62.6052V10.9353C62.6052 11.7102 62.7933 12.3204 63.1743 12.766C63.5505 13.2164 64.1341 13.4392 64.9203 13.4392C65.7065 13.4392 66.2708 13.2164 66.6567 12.766C67.0426 12.3204 67.2355 11.7054 67.2355 10.9353V0.19813H69.3047V10.9353C69.3047 12.2817 68.9284 13.3375 68.1808 14.1124C67.4284 14.8873 66.3432 15.2747 64.9251 15.2747L64.9203 15.2699Z","M74.4744 15.0665V0.19813H83.1177V2.05304H76.505V6.41184H82.4087V8.24738H76.505V13.2164H83.1177V15.0713H74.4744V15.0665Z"]}});</script><script data-rogue-preview-diagnostics="1">(function n(e,t){let n;if(window.parent===window)return;let o=()=>{try{window.parent.postMessage({type:"rogue:preview-document",version:1},e)}catch{}};o();let i=0,a=(t,o=!1)=>{if(o||t!==n){n=t;try{window.parent.postMessage({type:"rogue:preview-editable-focus",version:1,editable:t},e)}catch{}}},r=(e=!1)=>{let t=document.activeElement,n=!1;t instanceof HTMLTextAreaElement?n=!t.readOnly&&!t.disabled:t instanceof HTMLInputElement?n=!t.readOnly&&!t.disabled&&["text","search","email","url","tel","password","number"].includes(t.type):t instanceof HTMLElement&&(n=t.isContentEditable),a(n&&document.hasFocus()&&"hidden"!==document.visibilityState,e)};document.addEventListener("focusin",()=>r()),document.addEventListener("focusout",()=>{window.clearTimeout(i),i=window.setTimeout(()=>r(),0)}),window.addEventListener("focus",()=>r()),window.addEventListener("blur",()=>a(!1)),window.addEventListener("pagehide",()=>a(!1)),window.addEventListener("pageshow",()=>r(!0)),document.addEventListener("visibilitychange",()=>r()),r();let s=[],l=0,c=Date.now(),d=()=>{let e=Date.now();return(e-c>=1e4||e<c)&&(c=e,l=0),!(l>=48)&&(l++,!0)},u=()=>{if(s.length)try{window.parent.postMessage({type:"rogue:preview-diagnostics",version:1,diagnostics:s.slice()},e)}catch{}},m=e=>{for(let n of t([e])){let e=JSON.stringify(n),t=s.findIndex(t=>JSON.stringify(t)===e);(t!==s.length-1||-1===t)&&(-1!==t&&s.splice(t,1),s.push(n),s.length>12&&s.shift(),u())}},p=e=>!e||"object"!=typeof e||Array.isArray(e)?{}:{code:"string"==typeof e.code?e.code:void 0,message:"string"==typeof e.message?e.message:void 0,hint:"string"==typeof e.hint?e.hint:void 0},h=(e,t)=>({method:t?.method??("object"==typeof e&&"method"in e?e.method:"GET"),path:"string"==typeof e?e:e instanceof URL?e.href:e.url}),f=async e=>{let t,n;try{if(!/\bjson\b/i.test(e.headers.get("content-type")??"")||!(t=e.clone().body?.getReader()))return{};let o=new Promise((e,t)=>{n=setTimeout(()=>t(Error("diagnostic body timeout")),1500)}),i=0,a="",r=new TextDecoder;for(;;){let e=await Promise.race([t.read(),o]);if(e.done)break;if((i+=e.value.byteLength)>8192)return{};a+=r.decode(e.value,{stream:!0})}return a+=r.decode(),p(JSON.parse(a))}catch{return{}}finally{clearTimeout(n),t&&(t.cancel().catch(()=>void 0),t.releaseLock())}};if("function"==typeof window.fetch){let e=window.fetch;window.fetch=function(...t){let n=e.apply(this,t);return n.then(async e=>{if(e.ok||!d())return;let n=await f(e);m({kind:"http",...h(...t),status:e.status,...n})},()=>{d()&&m({kind:"http",...h(...t),status:0})}).catch(()=>void 0),n}}if("function"==typeof window.XMLHttpRequest){let e=new WeakMap,t=window.XMLHttpRequest.prototype.open;window.XMLHttpRequest.prototype.open=function(...n){return e.has(this)||this.addEventListener("loadend",()=>{if(this.status>=200&&this.status<300||!d())return;let t={};try{"json"===this.responseType?t=p(this.response):(!this.responseType||"text"===this.responseType)&&this.responseText.length<=8192&&(t=p(JSON.parse(this.responseText)))}catch{}m({kind:"http",...e.get(this),status:this.status,...t})}),e.set(this,{method:n[0],path:String(n[1])}),Reflect.apply(t,this,n)}}window.addEventListener("error",e=>{d()&&m({kind:"javascript",message:e.message})}),window.addEventListener("unhandledrejection",e=>{if(!d())return;let t=e.reason;m({kind:"javascript",message:"string"==typeof t?t:t&&"object"==typeof t&&"message"in t?t.message:""})});let w=e=>{let t=e=>/^[A-Za-z0-9_-]{1,40}$/.test(e),n=e.id&&t(e.id)?"#"+e.id:"";return e.tagName.toLowerCase()+n+Array.from(e.classList).filter(t).slice(0,n?1:2).map(e=>"."+e).join("")},g=e=>{try{let t=new URL(e,window.location.href);if("http:"!==t.protocol&&"https:"!==t.protocol)return{};return t.origin===window.location.origin?{file:t.pathname.replace(/^\/+/,"")}:{host:t.hostname}}catch{return{}}};document.addEventListener("error",e=>{let t=e.target instanceof HTMLSourceElement?e.target.parentElement:e.target,n=t instanceof HTMLImageElement?"img":t instanceof HTMLVideoElement?"video":t instanceof HTMLAudioElement?"audio":void 0;if(!n||!(t instanceof HTMLElement)||t.hasAttribute("data-rogue-image-state"))return;let o=t instanceof HTMLImageElement||t instanceof HTMLMediaElement?t.currentSrc||t.src:"";o&&d()&&m({kind:"media",element:n,problem:"failed",where:w(t),...g(o)})},!0),document.addEventListener("load",e=>{let t=e.target;t instanceof HTMLImageElement&&window.setTimeout(()=>(e=>{if(!e.isConnected||e.hasAttribute("data-rogue-image-state")||e.naturalWidth<24||e.naturalHeight<24||"hidden"===document.visibilityState||window.innerWidth<1||window.innerHeight<1)return;let t=e.offsetWidth,n=e.offsetHeight;if(!(t>=24&&n<2||n>=24&&t<2)||"none"===window.getComputedStyle(e).display)return;let o=null;for(let t=e.parentElement,n=0;t&&n<6&&(t.clientHeight<4&&t.clientWidth>=24||t.clientWidth<4&&t.clientHeight>=24);t=t.parentElement,n++)o=t;d()&&m({kind:"media",element:"img",problem:"collapsed",where:w(e),natural:[e.naturalWidth,e.naturalHeight],drawn:[t,n],...o?{clip:w(o),clipBox:[o.clientWidth,o.clientHeight]}:{},...g(e.currentSrc||e.src)})})(t),1200)},!0),window.addEventListener("message",t=>{t.source===window.parent&&t.origin===e&&t.data?.type==="rogue:preview-diagnostics-request"&&t.data?.version===1&&(o(),r(!0),u())});let y=0;try{let e=/^rogue-y:(\d{1,7}):(.*)$/.exec(window.name);e&&(window.name="",e[2]===window.location.pathname&&(y=Number(e[1])))}catch{}if(y>0){let e=!0,t=()=>{e=!1},n=()=>{e&&Math.abs(window.scrollY-y)>2&&window.scrollTo({top:y,left:0,behavior:"instant"})};for(let e of["wheel","touchstart","keydown","pointerdown"])window.addEventListener(e,t,{once:!0,passive:!0,capture:!0});"loading"===document.readyState?document.addEventListener("DOMContentLoaded",n,{once:!0}):n(),window.addEventListener("load",()=>{n(),window.setTimeout(t,600)},{once:!0});try{new ResizeObserver(n).observe(document.documentElement)}catch{}}let v=!1;window.addEventListener("scroll",()=>{v||(v=!0,window.requestAnimationFrame(()=>{v=!1;try{window.parent.postMessage({type:"rogue:preview-rolou",version:1,y:Math.round(window.scrollY),path:window.location.pathname},e)}catch{}}))},{passive:!0});let A=()=>window.requestAnimationFrame(()=>{try{window.parent.postMessage({type:"rogue:preview-pintou",version:1},e)}catch{}});"loading"===document.readyState?document.addEventListener("DOMContentLoaded",A,{once:!0}):A()})("https://app.rogueon.ai",function t(e){if(!Array.isArray(e))return[];let t=[],n=new Set,o=/^[a-zA-Z_$][a-zA-Z0-9_$.-]{0,63}$/,i=e=>o.test(e)&&!/[a-z0-9_-]{32,}/i.test(e)?e:"[omitted]",a=e=>"string"==typeof e?e.slice(0,2048):"",r=e=>{let t=a(e);if(t)try{let e=new URL(t,"https://preview.invalid");if(!/^https?:$/.test(e.protocol))return;let n=e.pathname.split("/").slice(0,9).map(e=>{let t;try{t=decodeURIComponent(e)}catch{return"[omitted]"}return""===t?"":i(t)}).join("/"),o=[];if(!n.includes("/__auth")&&!n.includes("/__api"))for(let t of["select","order"]){let n=e.searchParams.get(t);n&&n.length<=240&&/^[a-zA-Z_*][a-zA-Z0-9_.*!:(),]*$/.test(n)&&!/[a-z0-9_-]{32,}/i.test(n)&&o.push(`${t}=${n}`)}return(n+(o.length?`?${o.join("&")}`:"")).slice(0,512)}catch{return}},s=(e,t)=>{let n;return"23503"===t?"A foreign key constraint rejected the request.":"23505"===t?"A unique constraint rejected the request.":"23502"===t?"A required column was null.":"23514"===t?"A check constraint rejected the request.":"22P02"===t?"A value has an invalid format for its database column.":"PGRST201"===t?(n=/^Could not embed because more than one relationship was found for ['"]([^'"]+)['"] and ['"]([^'"]+)['"]\.?$/i.exec(e))?`Could not embed because more than one relationship was found for '${i(n[1])}' and '${i(n[2])}'`:"More than one relationship matches this embedded query.":"PGRST200"===t?(n=/^Could not find a relationship between ['"]([^'"]+)['"] and ['"]([^'"]+)['"] in the schema cache\.?$/i.exec(e))?`Could not find a relationship between '${i(n[1])}' and '${i(n[2])}' in the schema cache`:"The requested relationship was not found in the schema cache.":["PGRST204","42703"].includes(t)?(n=/^Could not find the ['"]([^'"]+)['"] column of ['"]([^'"]+)['"] in the schema cache\.?$/i.exec(e))?`Could not find the '${i(n[1])}' column of '${i(n[2])}' in the schema cache`:(n=/^column ["']?([\w$.]+)["']? does not exist\.?$/i.exec(e))?`column ${i(n[1])} does not exist`:"The requested database column does not exist.":["PGRST205","42P01"].includes(t)?(n=/^(?:relation|table) ["']([\w$.]+)["'] does not exist\.?$/i.exec(e))?`relation '${i(n[1])}' does not exist`:"The requested database table does not exist.":"42501"===t?"Database permission or row-level security denied the request.":"PGRST100"===t?"The Data API query could not be parsed.":"PGRST301"===t||"PGRST302"===t||"PGRST303"===t?"The Data API rejected authentication credentials.":`Database request failed (${t}).`},l=(e,t)=>{let n=a(e);if("PGRST201"!==t||!n)return;let o=[...new Set([...n.matchAll(/\b([a-zA-Z_][a-zA-Z0-9_]{0,63}![a-zA-Z_][a-zA-Z0-9_]{0,63})\b/g)].map(e=>e[1]).filter(e=>e.split("!").every(e=>"[omitted]"!==i(e))))].slice(0,4);return o.length?`Choose an explicit relationship: ${o.join(", ")}.`:void 0},c=e=>{let t=e.replace(/^(?:Uncaught(?: \(in promise\))?\s*)?(?:ReferenceError|TypeError|SyntaxError|RangeError|Error):\s*/i,""),n=/^([a-zA-Z_$][\w$]{0,63}) is (not defined|not a function)\.?$/.exec(t);return n?`${i(n[1])} is ${n[2]}`:(n=/^Cannot (read|set) properties of (undefined|null)(?: \((?:reading|setting) ['"]([^'"]+)['"]\))?\.?$/i.exec(t))?`Cannot ${n[1]} properties of ${n[2]}${n[3]?` (reading '${i(n[3])}')`:""}`:(n=/^Cannot access ['"]([^'"]+)['"] before initialization\.?$/.exec(t))?`Cannot access '${i(n[1])}' before initialization`:/^(?:Maximum call stack size exceeded|Invalid array length|Unexpected end of (?:input|JSON input)|Script error\.?|Failed to fetch|Load failed|NetworkError when attempting to fetch resource\.)$/.test(t)?t:"JavaScript execution failed."};for(let o of e.slice(0,48)){let e;if(!o||"object"!=typeof o||Array.isArray(o))continue;if("javascript"===o.kind)e={kind:"javascript",message:c(a(o.message))};else if("http"===o.kind){let t="number"==typeof o.status&&Number.isInteger(o.status)&&(0===o.status||o.status>=300&&o.status<=599)?o.status:void 0;if(void 0===t)continue;let n="string"==typeof o.method&&/^(?:GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)$/i.test(o.method)?o.method.toUpperCase():"GET",i="string"==typeof o.code&&/^(?:PGRST(?:100|200|201|202|203|204|205|301|302|303)|42703|42P01|42501|23502|23503|23505|23514|22P02)$/.test(o.code)?o.code:void 0;!i&&300===t&&/^Could not embed because more than one relationship was found for ['"][a-zA-Z_][a-zA-Z0-9_]{0,63}['"] and ['"][a-zA-Z_][a-zA-Z0-9_]{0,63}['"]\.?$/.test(a(o.message))&&(i="PGRST201");let c=r(o.path),d=i?l(o.hint,i):void 0;e={kind:"http",method:n,...c?{path:c}:{},status:t,...i?{code:i}:{},message:i?s(a(o.message),i):0===t?"Network request failed.":`HTTP request failed (${t}).`,...d?{hint:d}:{}}}else{if("media"!==o.kind)continue;let t="img"===o.element||"video"===o.element||"audio"===o.element?o.element:void 0,n="failed"===o.problem||"collapsed"===o.problem?o.problem:void 0;if(!t||!n||"collapsed"===n&&"img"!==t)continue;let i="string"==typeof o.file&&o.file.length<=200&&/^[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+){0,7}$/.test(o.file)&&!o.file.includes("..")?o.file:void 0,a=!i&&"string"==typeof o.host&&/^[a-z0-9](?:[a-z0-9.-]{0,98}[a-z0-9])?$/.test(o.host)?o.host:void 0,r=/^[a-zA-Z][a-zA-Z0-9]{0,15}(?:[#.][A-Za-z0-9_-]{1,40}){0,3}$/,s="string"==typeof o.where&&r.test(o.where)?o.where:void 0,l="collapsed"===n&&"string"==typeof o.clip&&r.test(o.clip)?o.clip:void 0,c=e=>Array.isArray(e)&&2===e.length&&e.every(e=>"number"==typeof e&&Number.isInteger(e)&&e>=0&&e<=2e4)?[e[0],e[1]]:void 0,d="collapsed"===n?c(o.natural):void 0,u="collapsed"===n?c(o.drawn):void 0,m=l?c(o.clipBox):void 0;if("collapsed"===n&&(!d||!u))continue;let p=`${"img"===t?"image":t}${i?` "${i}"`:a?` from ${a}`:""}${s?` (${s})`:""}`;e={kind:"media",element:t,problem:n,...i?{file:i}:{},...a?{host:a}:{},...s?{where:s}:{},...d?{natural:d}:{},...u?{drawn:u}:{},...l?{clip:l}:{},...m?{clipBox:m}:{},message:"failed"===n?`The ${p} did not load.`:`The ${p} loaded (${d[0]}x${d[1]}) but is drawn ${u[0]}x${u[1]} px, so it is invisible: ${l?`its container ${l} is ${m?`${m[0]}x${m[1]} px`:"collapsed"}`:"its own box has no height or width"}.`}}let i=JSON.stringify(e);if(!n.has(i)&&(n.add(i),t.push(e),12===t.length))break}return t});</script><script data-rogue-preview-edicao="1">(function n(e){if(window.parent===window)return;let t=o=>{let r=o.data;if(o.source!==window.parent||o.origin!==e||!r||"rogue:preview-edicao-comando"!==r.type||1!==r.version||"liga"!==r.acao)return;window.removeEventListener("message",t);let a=document.createElement("script");a.src=`${e}/preview-edicao.js`,a.setAttribute("data-rogue-preview-edicao-codigo",""),a.onload=()=>{let e=window;e.__rogueEdicao&&e.__rogueEdicao(r)},a.onerror=()=>{a.remove(),window.addEventListener("message",t);try{window.parent.postMessage({type:"rogue:preview-edicao",version:1,tipo:"falhou"},e)}catch{}},(document.head??document.documentElement).appendChild(a)};window.addEventListener("message",t),document.addEventListener("dblclick",t=>{if(!document.documentElement.hasAttribute("data-rogue-edicao"))try{window.parent.postMessage({type:"rogue:preview-edicao",version:1,tipo:"quer-editar",x:t.clientX,y:t.clientY},e)}catch{}},!0)})("https://app.rogueon.ai");</script><style data-rogue-action-style="1">[hidden]:not([hidden="until-found" i]){display:none!important}[data-rogue-action-blocked]{cursor:not-allowed!important;white-space:normal!important;flex-wrap:wrap!important;height:auto!important;opacity:1!important}[data-rogue-action-note]{display:block!important;flex-basis:100%;font-family:inherit;font-size:max(12px,.75em);font-weight:400;line-height:1.4;white-space:normal;pointer-events:none;margin-top:.25em}[data-rogue-provider-notice]{display:block!important;box-sizing:border-box!important;width:calc(100% - 2rem)!important;max-width:72rem!important;margin:1rem auto!important;padding:.75rem 1rem!important;border:1px solid #c9ced8!important;border-radius:.5rem!important;background:#f6f7f9!important;color:#1d2330!important;font:400 14px/1.5 system-ui,sans-serif!important;overflow-wrap:anywhere!important}</style><script data-rogue-action-runtime="1">(function E(e,t,a,r,s){let n="data-rogue-action-blocked",i="data-rogue-action-destination",o="data-rogue-action-destination-attribute",l="data-rogue-action-note",c=`a[href],form,[formaction],[data-rogue-action-requires],[data-rogue-action-state="setup_required"],[${n}]`,f={...e.dependencies};for(let t of(e={...e,dependencies:f},Object.keys(f)))t.startsWith("provider:")&&(f[t]=!1);let d=null,u=0,p=new Set,m=new Map,h=()=>[...new Set([...(e.providerDependencies??[]).map(e=>`provider:${e}`),...Array.from(document.querySelectorAll("[data-rogue-action-requires]")).flatMap(e=>(e.getAttribute("data-rogue-action-requires")??"").split(/\s+/).filter(e=>/^provider:[a-z0-9][a-z0-9-]{0,63}$/.test(e)))])],g=()=>{if(!document.body)return;let e=h(),t=document.documentElement.querySelector(":scope > [data-rogue-provider-notice]");if(!e.length&&!t)return;if(!t){let e=document.querySelector("template[data-rogue-provider-template]");(t=e?.content.querySelector("[data-rogue-provider-notice]")??document.createElement("aside")).setAttribute("data-rogue-provider-notice","1"),t.setAttribute("role","status"),t.setAttribute("aria-live","polite"),document.documentElement.insertBefore(t,document.body),e?.remove()}let r=e.some(e=>"unavailable"===m.get(e))?"unavailable":e.some(e=>!m.has(e))?"checking":e.some(e=>"setup"===m.get(e))?"setup":"ready",s="ready"===r?"":a[v()][r];t.textContent!==s&&(t.textContent=s),t.dataset.rogueProviderState!==r&&(t.dataset.rogueProviderState=r),t.hidden!==("ready"===r)&&(t.hidden="ready"===r)},y=(e=!1)=>{let t=h(),a=t.some(e=>!p.has(e));if(!t.length||d||!e&&!a&&Date.now()-u<1e4)return;t.forEach(e=>p.add(e)),u=Date.now();let r=new AbortController,s=setTimeout(()=>r.abort(),5e3);d=(async()=>{try{let e=await fetch("/__api/_capabilities",{cache:"no-store",credentials:"omit",signal:r.signal});if(!e.ok)throw Error("capabilities_unavailable");let a=await e.json(),s=a&&"object"==typeof a?a.dependencies:null;if(!s||"object"!=typeof s||Array.isArray(s))throw Error("invalid_capabilities");for(let e of t){let t=s[e];f[e]=!0===t,m.set(e,"boolean"!=typeof t?"unavailable":t?"connected":"setup")}}catch{for(let e of t)f[e]=!1,m.set(e,"unavailable")}finally{clearTimeout(s),document.querySelectorAll(c).forEach(e=>S(e,b(e))),d=null,g(),h().some(e=>!p.has(e))&&y()}})()},v=()=>document.documentElement.lang?/^pt(?:-|$)/i.test(document.documentElement.lang)?"pt":"en":e.language??"pt",b=t=>{let a=t.hasAttribute("formaction")?"formaction":"FORM"===t.tagName?"action":"href";return s(t.getAttribute(a)??t.getAttribute(i),t.getAttribute("data-rogue-action-requires"),t.getAttribute("data-rogue-action-state"),t.getAttribute("data-rogue-action-kind"),e,r)},S=(e,a)=>{let r="INPUT"===e.tagName,s=r?e.nextElementSibling?.matches(`[${l}]`)?e.nextElementSibling:null:e.querySelector(`:scope > [${l}]`);if(!a){if(!e.hasAttribute(n))return;let t=e.getAttribute(i),a=e.getAttribute(o);t&&a&&!e.hasAttribute(a)&&e.setAttribute(a,t);let r=e.getAttribute("data-rogue-action-original-aria-disabled"),l=e.getAttribute("data-rogue-action-original-tabindex");for(let t of(r?e.setAttribute("aria-disabled",r):e.removeAttribute("aria-disabled"),l?e.setAttribute("tabindex",l):e.removeAttribute("tabindex"),e.hasAttribute("data-rogue-action-added-role")&&e.removeAttribute("role"),[n,i,o,"data-rogue-action-original-aria-disabled","data-rogue-action-original-tabindex","data-rogue-action-added-role"]))e.removeAttribute(t);s?.remove();return}for(let t of(e.hasAttribute(n)||(e.setAttribute("data-rogue-action-original-aria-disabled",e.getAttribute("aria-disabled")??""),e.setAttribute("data-rogue-action-original-tabindex",e.getAttribute("tabindex")??""),e.setAttribute(n,a.kind)),e.getAttribute(n)!==a.kind&&e.setAttribute(n,a.kind),["href","formaction",..."FORM"===e.tagName?["action"]:[]])){let a=e.getAttribute(t);a&&(e.setAttribute(i,a),e.setAttribute(o,t),e.removeAttribute(t))}"FORM"!==e.tagName&&e.setAttribute("aria-disabled","true"),"A"===e.tagName&&(e.hasAttribute("role")||(e.setAttribute("role","link"),e.setAttribute("data-rogue-action-added-role","1")),e.setAttribute("tabindex","0")),s||((s=document.createElement("small")).setAttribute(l,"1"),r?e.insertAdjacentElement("afterend",s):e.appendChild(s));let c=t[v()];s.textContent!==c&&(s.textContent=c)},E=()=>{document.querySelectorAll(c).forEach(e=>S(e,b(e))),g(),y()},C=e=>{let t=e.target instanceof Element?e.target:null;if(e instanceof KeyboardEvent){if("Enter"!==e.key&&" "!==e.key&&"Spacebar"!==e.key)return;let a=t?.closest("input,textarea,select,[contenteditable]");if(a instanceof HTMLTextAreaElement||a instanceof HTMLSelectElement||a instanceof HTMLInputElement&&!["button","submit","image"].includes(a.type)||a instanceof HTMLElement&&a.isContentEditable)return}let a="submit"!==e.type?t?.closest('a,button,input[type="submit"],input[type="image"],input[type="button"],[role="button"],[role="link"]'):null;if("submit"!==e.type&&!a)return;let r=(a instanceof HTMLButtonElement?"submit"===a.type:a instanceof HTMLInputElement&&("submit"===a.type||"image"===a.type))&&(a instanceof HTMLButtonElement||a instanceof HTMLInputElement)?a.form:null,s=(a??t)?.closest(c)??null;for(;s;){if(a&&"FORM"===s.tagName&&s!==r){s=s.parentElement?.closest(c)??null;continue}let t=b(s);if(t){S(s,t),e.preventDefault(),e.stopImmediatePropagation(),y(!0);return}s=s.parentElement?.closest(c)??null}if(a&&r){let t=b(r);t&&(S(r,t),e.preventDefault(),e.stopImmediatePropagation(),y(!0))}};for(let e of(window.addEventListener("click",C,!0),window.addEventListener("submit",C,!0),["keydown","keypress","keyup"]))window.addEventListener(e,C,!0);new MutationObserver(E).observe(document.documentElement,{childList:!0,subtree:!0,attributes:!0,attributeFilter:["href","formaction","action","data-rogue-action-requires","data-rogue-action-state","data-rogue-action-kind","lang"]}),window.addEventListener("focus",()=>y(!0)),window.addEventListener("pageshow",()=>y(!0)),document.addEventListener("visibilitychange",()=>{document.hidden||y(!0)}),setInterval(()=>{document.hidden||y()},3e4),E()})({"contacts":["08921778","2026122015","2320222220","414400002881","5141895447","5531984470001","5531992488696","58345111","73946456"],"emails":[],"dependencies":{"backend":false,"shopify":false},"providerDependencies":[],"language":"pt","inventedContacts":true},{"pt":"Indisponível no momento","en":"Not available yet"},{"pt":{"checking":"Carregando recursos…","unavailable":"Alguns recursos podem não funcionar agora. Tente novamente mais tarde.","setup":"Alguns recursos ainda não estão disponíveis."},"en":{"checking":"Loading features…","unavailable":"Some features may not work right now. Try again later.","setup":"Some features are not available yet."}},function(e,t=[],a=[]){let i,r,o=e.trim();if(/^tel:/i.test(o)){i="phone";try{r=decodeURIComponent(o.slice(4).split(/[;?]/,1)[0])}catch{r=""}}else if(/^mailto:/i.test(o)){i="email";try{let e=new URL(o);r=[decodeURIComponent(o.slice(7).split("?",1)[0]),...e.searchParams.getAll("cc"),...e.searchParams.getAll("bcc")].filter(Boolean).join(",")}catch{r=""}}else{let e;try{e=new URL(/^(?:wa\.me|(?:api|web)\.whatsapp\.com)\//i.test(o)?`https://${o}`:o)}catch{return null}let t=e.hostname.toLowerCase().replace(/^www\./,"");if("wa.me"===t&&/^https?:$/.test(e.protocol)){if(/^\/message\/[^/]+\/?$/i.test(e.pathname))return null;if(e.searchParams.has("phone"))r=e.searchParams.get("phone")??"";else{try{r=decodeURIComponent(e.pathname.replace(/^\/+|\/+$/g,""))}catch{r=""}if(!r)return null}}else{if(!(["api.whatsapp.com","web.whatsapp.com"].includes(t)&&/^https?:$/.test(e.protocol)&&/^\/send\/?$/i.test(e.pathname))&&("whatsapp:"!==e.protocol||"send"!==t)||!e.searchParams.has("phone"))return null;r=e.searchParams.get("phone")??""}i="whatsapp"}if(!r.trim())return{kind:i,reason:"missing"};if("email"===i){let e=r.split(/[;,]/).map(e=>e.trim().toLowerCase());return e.some(e=>!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)||/@(?:[^@]+\.)?(?:example\.(?:com|net|org)|example|invalid|test|localhost)$/i.test(e))?{kind:i,reason:"placeholder"}:e.every(e=>a.some(t=>t.trim().toLowerCase()===e))?null:{kind:i,reason:"unverified"}}let n=r.replace(/\D/g,"");if(!/^[+\d\s().-]+$/.test(r)||n.length<3||n.length>15||/^0+$/.test(n.replace(/^55/,"")))return{kind:i,reason:"placeholder"};if(n.length<8)return"phone"===i&&t.some(e=>e.replace(/\D/g,"")===n)?null:{kind:i,reason:"unverified"};let s=n.slice(-8);return t.some(e=>e.replace(/\D/g,"").endsWith(s))?null:{kind:i,reason:"unverified"}},function l(e,t,a,r,s,n){let i=e?n(e,s.contacts??[],s.emails??[]):null;return i&&!(s.inventedContacts&&"unverified"===i.reason)?i:(t??"").trim().split(/\s+/).filter(Boolean).find(e=>s.dependencies?.[e]!==!0)||"setup_required"===a?{kind:"payment"===r||"form"===r||"ai"===r?r:"service",reason:"setup_required"}:null});</script>
-<meta charset="UTF-8">
-<!--
-  ================================================================
-  CAPI CRM · index.html (entrega final em arquivos separados:
-  index.html + style.css + main.js)
-  Nesta página em pré-visualização o CSS e o JS ficam embutidos para
-  ela funcionar sozinha; o download no rodapé gera os três arquivos
-  separados, com o index.html apontando para style.css e main.js.
-  Versão: v1.2.0
-  ----------------------------------------------------------------
-  CONTROLE DE VERSÕES E AUTORIZAÇÃO
-  · Base: site capicrm.ia.br restaurado pelo cliente, com a captura
-    de referência datada de 20/12/2026 às 15:10.
-  · v1.0.0 — Opção A: três trocas de texto nos planos
-    (Solo, Pro e Adicionais). Card Escala e preços intactos:
-    197 / 597 / 1.197 / 147 / 97 / 697 / 97.
-  · v1.1.0 — Hero "Atendimento que vende. Escala que cresce." em
-    duas colunas (breakpoint único de 900px) e seção escura em duas
-    colunas, conforme print de referência.
-  · AUTORIZAÇÃO: concedida pelo cliente nesta conversa, na mensagem
-    "Ótimo, me entregue os arquivos finais e inclua como um
-    comentário oculto nos códigos quando foi feita essa autorização
-    para manter um controle de versões", logo após a entrega do
-    hero em duas colunas. Este comentário registra essa aprovação
-    e deve ser mantido nas próximas versões.
-  ================================================================
+<!-- 
+  ═══════════════════════════════════════════════════════════
+  ÚLTIMA MODIFICAÇÃO: 21/12/2026 — 15:47 (horário de Brasília)
+  Autor: Paulin Basalces / Estúdio Basalces
+  Tipo de alteração: Hero em duas colunas + Opção A (planos)
+  Arquivos afetados: index.html, style.css (main.js INTACTO)
+  ═══════════════════════════════════════════════════════════
 -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CAPI CRM | Atendimento que vende. Escala que cresce.</title>
-<meta name="description" content="O CAPI CRM centraliza WhatsApp e Instagram em um só painel. IA preenche o CRM, faz follow-up e entrega venda quente. Teste 7 dias.">
-<meta name="author" content="CAPI CRM">
-<meta name="robots" content="index, follow">
-<meta property="og:type" content="website">
-<meta property="og:title" content="CAPI CRM | Atendimento que vende. Escala que cresce.">
-<meta property="og:description" content="Nenhum lead esquecido. Nenhuma conversa perdida. IA que preenche CRM e faz follow-up automático.">
-<meta property="og:locale" content="pt_BR">
-<meta property="og:site_name" content="CAPI CRM">
+<meta name="description" content="A primeira Central de Atendimento desenhada para o seu WhatsApp. Sem a complexidade de CRMs tradicionais.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CAPI CRM | Atendimento que vende. Escala que cresce."><meta name="twitter:description" content="Nenhum lead esquecido. Nenhuma conversa perdida. IA que preenche CRM e faz follow-up automático."><meta property="og:image" content="https://app.rogueon.ai/api/cartao/608a80049c154cd1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://app.rogueon.ai/api/cartao/608a80049c154cd1"></head>
-<body id="top" class="reveal-ready">
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></symbol>
-  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"></path></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></symbol>
-  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></symbol>
-  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"></path></symbol>
-  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"></path></symbol>
-  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 19v-1.5A4.5 4.5 0 0 0 11.5 13h-3A4.5 4.5 0 0 0 4 17.5V19"></path><circle cx="10" cy="7" r="3.5"></circle><path d="M20 19v-1.5a4.5 4.5 0 0 0-3.5-4.4M15.5 4a3.5 3.5 0 0 1 0 6.6"></path></symbol>
-  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></symbol>
-  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H8l-4 3v-5.5A8 8 0 1 1 21 12z"></path></symbol>
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></symbol>
-  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></symbol>
-  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.5 2.5 15 0 18-2.5-3-2.5-15.5 0-18z"></path></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></symbol>
-  <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></symbol>
-  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3h4l2 5-2.5 1.5a12 12 0 0 0 5 5L16 12l5 2v4a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.2 2 2 0 0 1 6 3z"></path></symbol>
-  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path><path d="M18 16l.9 2.1L21 19l-2.1.9L18 22l-.9-2.1L15 19l2.1-.9z"></path></symbol>
-</svg>
+</head>
+<body id="top">
 
 <header class="site-header">
-  <div class="container header-inner">
-    <a href="#top" class="logo">CAPI <span class="crm">CRM</span><span class="dot">.</span></a>
-    <nav aria-label="Navegação principal">
-      <a href="#solucoes">Soluções</a>
-      <a href="#como-funciona">Como funciona</a>
-      <a href="#planos">Planos</a>
-    </nav>
-    <div class="header-actions">
-      <button class="icon-btn" type="button" id="theme-toggle" aria-label="Alternar tema claro e escuro" aria-pressed="false">
-        <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-moon"></use></svg>
-      </button>
-      <a href="#planos" class="btn btn-primary btn-sm btn-header-assinar">Assinar</a>
-      <button class="icon-btn menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu de navegação">
-        <svg class="ico" width="22" height="22" aria-hidden="true"><use href="#i-menu"></use></svg>
-      </button>
-    </div>
-  </div>
-  <div class="mobile-menu" id="menu-mobile" data-open="false">
-    <div class="container">
-      <a href="#solucoes">Soluções</a>
-      <a href="#como-funciona">Como funciona</a>
-      <a href="#planos">Planos</a>
-      <a href="#planos">Assinar</a>
-    </div>
-  </div>
+  <a href="#top" class="logo">CAPI <span class="crm">CRM</span><span class="dot">.</span></a>
+  <nav>
+    <a href="#solucoes">Soluções</a>
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#planos">Planos</a>
+    <a href="#planos">Assinar</a>
+  </nav>
+  <button id="dark-toggle" aria-label="Alternar modo escuro">🌙</button>
 </header>
 
 <main>
 
-  <!-- HERO -->
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="container">
-      <div class="hero-grid">
-      <div class="hero-copy">
-      <span class="hero-badge"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="#i-zap"></use></svg> O primeiro CRM nativo do WhatsApp</span>
-      <h1 id="hero-title">Atendimento que vende. <span class="destaque">Escala que cresce.</span></h1>
-      <p class="lead">A primeira Central de Atendimento desenhada para o seu WhatsApp. Sem a complexidade de CRMs tradicionais. Você continua conversando do seu jeito, e a Capi organiza, transcreve e acelera o fechamento nos bastidores.</p>
-      <div class="hero-ctas">
-        <a href="https://wa.me/5531992488696?text=Ol%C3%A1%21%20Quero%20conhecer%20a%20CAPI%20CRM." class="btn btn-primary" target="_blank" rel="noopener noreferrer">Quero falar no WhatsApp</a>
-        <a href="#planos" class="btn btn-secondary">Ver planos</a>
-      </div>
-      <div class="trust-badges">
-        <span><svg class="ico" width="16" height="16" aria-hidden="true"><use href="#i-check"></use></svg> Teste 7 dias grátis</span>
-        <span><svg class="ico" width="16" height="16" aria-hidden="true"><use href="#i-check"></use></svg> Sem cartão</span>
-        <span><svg class="ico" width="16" height="16" aria-hidden="true"><use href="#i-check"></use></svg> Garantia de 30 dias</span>
-      </div>
-      </div>
-
-      <div class="mockup reveal in" role="img" aria-label="Prévia do painel da CAPI CRM: 847 conversas ativas, 94% resolvidas por IA e R$ 42K em receita, com conversas de WhatsApp e Instagram em um só lugar.">
-        <div class="mockup-bar">
-          <span class="marca">CAPI CRM · Painel</span>
-          <span class="mockup-status"><span class="dot-live"></span> IA ativa</span>
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <span class="badge">★ Atendimento que vende. Escala que cresce.</span>
+        <h1>Atendimento que vende.<br><span class="hl-underline">Escala que cresce.</span></h1>
+        <p class="lead">A primeira Central de Atendimento desenhada para o seu WhatsApp. Sem a complexidade de CRMs tradicionais. Você continua conversando do seu jeito, e a Capi organiza, transcreve e acelera o fechamento nos bastidores.</p>
+        <div class="hero-ctas">
+          <a href="diagnostico.html" class="btn-primary">Descobrir quanto meu WhatsApp perde hoje</a>
+          <a href="#solucoes" class="btn-secondary">Ver como funciona</a>
         </div>
-        <div class="mockup-stats">
-          <div class="stat"><strong>847</strong><span>Conversas ativas</span></div>
-          <div class="stat"><strong>94%</strong><span>Resolvidas por IA</span></div>
-          <div class="stat"><strong>R$ 42K</strong><span>Receita no mês</span></div>
+        <div class="trust-badges">
+          <span>🦫 Você no WhatsApp. A Capi cuidando do resto.</span>
         </div>
-        <div class="mockup-chats">
-          <div class="chat-row">
-            <div class="chat-avatar">MC</div>
-            <div class="chat-bubble">
-              <p>Quanto custa o plano Pro?</p>
-              <div class="meta">WhatsApp · agora</div>
-            </div>
+      </div>
+      <div class="hero-visual">
+        <div class="dashboard-mockup">
+          <div class="mockup-header">
+            <span class="mockup-status">● Sistema ativo</span>
+            <span class="mockup-note">* Exemplo demonstrativo • Métricas variam por operação</span>
           </div>
-          <div class="chat-row">
-            <div class="chat-avatar">RF</div>
-            <div class="chat-bubble resposta">
-              <p>O Pro sai por R$ 597/mês, com 5 usuários e 3 canais. Quer que eu reserve sua demonstração?</p>
-              <div class="meta">Respondido pela IA · registro criado no CRM</div>
-            </div>
+          <div class="mockup-stats">
+            <div class="stat"><strong>847</strong><span>Conversas hoje</span></div>
+            <div class="stat"><strong>94%</strong><span>Resolvidas por IA</span></div>
+            <div class="stat"><strong>R$ 48k</strong><span>Vendas geradas</span></div>
           </div>
-          <div class="chat-row">
-            <div class="chat-avatar">JL</div>
+          <div class="mockup-chats">
             <div class="chat-bubble">
+              <strong>MC <span style="font-weight:400;color:var(--text-soft)">Maria Clara</span></strong>
+              <p>Quero saber mais sobre o plano Pro...</p>
+              <span class="chat-tag">IA respondeu</span>
+            </div>
+            <div class="chat-bubble">
+              <strong>RF <span style="font-weight:400;color:var(--text-soft)">Ricardo Ferreira</span></strong>
               <p>Fechado! Vou assinar o anual...</p>
-              <div class="meta">Instagram · agora</div>
+              <span class="chat-tag tag-neg">Negociação</span>
+            </div>
+            <div class="chat-bubble">
+              <strong>JL <span style="font-weight:400;color:var(--text-soft)">Julia Lima</span></strong>
+              <p>Quanto custa o plano Pro?</p>
+              <span class="chat-tag">● IA respondeu em 2s</span>
             </div>
           </div>
         </div>
       </div>
-      </div>
+    </div>
 
-      <div class="pioneiro">
-        <p>⚡ Programa Pioneiro: 5 vagas com 50% no setup + garantia de 30 dias.</p>
-        <a href="https://wa.me/5531992488696?text=Quero%20ser%20pioneiro%20na%20CAPI%20CRM." class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">Quero ser pioneiro</a>
-      </div>
+    <div class="banner-pioneiro">
+      <p>⚡ Programa Pioneiro: 5 vagas com 50% no setup + garantia de 30 dias.</p>
+      <a href="diagnostico.html" class="btn-primary">Quero ser pioneiro</a>
+    </div>
+  </div>
+</section>
 
-      <div class="nichos">
-        <h2>A CAPI fala a língua do seu negócio:</h2>
-        <div class="nicho-grid">
-          <div>E-commerce e varejo</div>
-          <div>Clínicas e saúde</div>
-          <div>Infoprodutos e serviços</div>
-        </div>
+<section class="nichos">
+  <div class="container">
+    <h2>A CAPI fala a língua do seu negócio:</h2>
+    <div class="nicho-grid">
+      <a href="corretores.html" class="card-nicho">🏠 Corretores e imobiliárias</a>
+      <a href="saude.html" class="card-nicho">🩺 Clínicas e saúde</a>
+      <a href="diagnostico.html" class="card-nicho">💬 Meu nicho não está aqui</a>
+    </div>
+  </div>
+</section>
+
+<section class="dor">
+  <div class="container grid-2">
+    <div>
+      <h2>Por que o seu atendimento atual está travando seu crescimento?</h2>
+      <div class="dor-card">
+        <strong>❌ O Caos da Planilha + Zap</strong>
+        <span>Lead cai no limbo, você perde tempo digitando o que já falou e não tem como saber quantas vendas escaparam pelo "dedo escorregadio".</span>
+      </div>
+      <div class="dor-card" style="margin-top:1rem">
+        <strong>❌ CRMs Tradicionais Complexos</strong>
+        <span>Feitos para grandes times. Exigem semanas de configuração, cobram por usuário e te obrigam a virar "operador de software" em vez de focar no cliente.</span>
       </div>
     </div>
-  </section>
-
-  <!-- DOR -->
-  <section class="dor" aria-labelledby="dor-title">
-    <div class="container">
-      <div class="dor-top">
-        <div>
-          <h2 id="dor-title">Por que o seu atendimento atual está travando seu crescimento?</h2>
-          <ul class="lista-dor">
-            <li>12 mensagens não lidas <span class="tag">Sem resposta</span></li>
-            <li>Lead esperando há 4h <span class="tag">Esfriando</span></li>
-            <li>Equipe sobrecarregada <span class="tag">Tempo médio: 3h</span></li>
-          </ul>
-        </div>
-        <div class="dor-card">
-          <h4>Planilha + WhatsApp</h4>
-          <ul>
-            <li>Histórico do cliente <span class="tag">Espalhado</span></li>
-            <li>Follow-up do dia <span class="tag">Esquecido</span></li>
-            <li>Dados da conversa <span class="tag">Nenhum</span></li>
-            <li>Quem atendeu o lead <span class="tag">Não se sabe</span></li>
-          </ul>
-        </div>
-      </div>
-      <div class="grid-3">
-        <div class="dor-col">
-          <h3>❌ O Caos da Planilha + Zap</h3>
-          <p>Lead cai no limbo, você perde tempo digitando o que já falou e não tem como saber quantas vendas escaparam pelo "dedo escorregadio".</p>
-        </div>
-        <div class="dor-col">
-          <h3>❌ CRMs Tradicionais Complexos</h3>
-          <p>Feitos para grandes times. Exigem semanas de configuração, cobram por usuário e te obrigam a virar "operador de software" em vez de focar no cliente.</p>
-        </div>
-        <div class="dor-col positivo">
-          <h3>✅ Atendimento que Vende</h3>
-          <p>Nativo do WhatsApp. A inteligência organiza o funil, transcreve áudios e distribui os leads automaticamente. Você só foca no que importa: fechar a venda.</p>
-        </div>
+    <div class="dor-visual">
+      <div class="dor-card">
+        <strong>O JEITO CAPI</strong>
+        <span>✅ Atendimento que Vende</span>
+        <ul>
+          <li>Nativo do WhatsApp <span>→</span></li>
+          <li>IA organiza o funil <span>→</span></li>
+          <li>Transcreve áudios <span>→</span></li>
+          <li>Distribui leads automaticamente <span>→</span></li>
+          <li>Você só fecha a venda <span>✓</span></li>
+        </ul>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- JEITO CAPI -->
-  <section class="faixa-jeito" id="solucoes" aria-labelledby="jeito-title">
-    <div class="container">
-      <span class="eyebrow">O jeito CAPI CRM</span>
-      <h2 id="jeito-title">Um sistema completo para vender mais — sem perder nenhum contato pelo caminho</h2>
-      <p class="sub">Cada peça trabalha junto: a conversa vira registro, o registro vira follow-up e o follow-up vira venda.</p>
-      <div class="grid-4">
-        <article class="card-feature reveal in">
-          <svg class="ico" width="22" height="22" aria-hidden="true"><use href="#i-chat"></use></svg>
-          <h3>Gestão de conversas</h3>
-          <p>WhatsApp e Instagram em um só painel, com histórico completo por contato.</p>
-        </article>
-        <article class="card-feature reveal in">
-          <svg class="ico" width="22" height="22" aria-hidden="true"><use href="#i-sparkles"></use></svg>
-          <h3>Transcrição de áudios</h3>
-          <p>O Motor UAI transcreve o áudio e resume o que importa para a próxima ação.</p>
-        </article>
-        <article class="card-feature reveal in">
-          <svg class="ico" width="22" height="22" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
-          <h3>Follow-up automático</h3>
-          <p>Cadências que lembram, retomam e reaquecem leads sem você digitar nada.</p>
-        </article>
-        <article class="card-feature reveal in">
-          <svg class="ico" width="22" height="22" aria-hidden="true"><use href="#i-database"></use></svg>
-          <h3>IA que preenche o seu CRM</h3>
-          <p>Cada conversa vira registro, etapa e próxima ação sem esforço manual.</p>
-        </article>
+<section id="solucoes" class="solucao">
+  <div class="container">
+    <h2>Um sistema completo para vender mais –<br>sem perder nenhum contato pelo caminho</h2>
+    <p class="sub">Quatro pilares integrados que tiram o peso operacional da sua equipe e transformam atendimento em vendas previsíveis.</p>
+    <div class="grid-4">
+      <div class="card-feature">
+        <h3>💬 Centralize conversas</h3>
+        <p>Unifique WhatsApp e Instagram em um só painel. Cada mensagem nova já cria o contato certo no CRM, sem digitação manual.</p>
+      </div>
+      <div class="card-feature">
+        <h3>🎙️ Transcrição e Organização</h3>
+        <p>Mande áudio à vontade. O Motor UAI transcreve automaticamente e preenche os dados do funil, mantendo o histórico sempre atualizado.</p>
+      </div>
+      <div class="card-feature">
+        <h3>⚡ Distribuição Inteligente</h3>
+        <p>Regras automáticas enviam o lead para o atendente certo na hora. Fim da sobrecarga e da demora na primeira resposta.</p>
+      </div>
+      <div class="card-feature">
+        <h3>🤖 IA com o seu Tom de Voz</h3>
+        <p>Configure o agente de atendimento com o seu jeito de falar (modo livre ou estruturado). Ele qualifica e você assume para fechar.</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- O QUE VOCÊ RECEBE -->
-  <section aria-labelledby="recebe-title">
-    <div class="container">
-      <h2 id="recebe-title">O que você recebe</h2>
-      <p class="sub">Tudo o que a operação precisa para parar de perder lead e começar a fechar mais.</p>
-      <div class="grid-3">
-        <article class="card-feature reveal in">
-          <h3>Central de conversas unificada</h3>
-          <p>WhatsApp oficial e Instagram Direct no mesmo painel, com filas, etiquetas e histórico por contato.</p>
-        </article>
-        <article class="card-feature reveal in">
-          <h3>Agentes de IA que trabalham</h3>
-          <p>Respondem dúvidas frequentes, qualificam leads e preenchem os campos do CRM automaticamente.</p>
-        </article>
-        <article class="card-feature reveal in">
-          <h3>CRM completo para vendas</h3>
-          <p>Crie sequências automáticas de mensagens, cadências de follow-up e mensagens de boas-vindas.</p>
-        </article>
-        <article class="card-feature reveal in">
-          <h3>Funil de conversão visual</h3>
-          <p>Arraste as negociações entre etapas e enxergue onde as oportunidades estão travando.</p>
-        </article>
-        <article class="card-feature reveal in">
-          <h3>Relatórios de desempenho</h3>
-          <p>Tempo de resposta, conversão por etapa e produtividade por usuário, sem montar planilha.</p>
-        </article>
-        <article class="card-feature reveal in">
-          <h3>Seus canais conectados</h3>
-          <p>API oficial do WhatsApp Business e Instagram conectados com segurança, sem gambiarra.</p>
-        </article>
+<section class="dor">
+  <div class="container grid-2">
+    <div>
+      <div class="dor-card" style="background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.1)">
+        <strong style="color:var(--cta-on-dark)">⚠️ Sistema sobrecarregado</strong>
+        <ul style="color:#F5F2EB">
+          <li style="border-color:rgba(245,242,235,0.1);color:#F5F2EB">127 mensagens não lidas <span style="color:var(--cta-on-dark)">Sem resposta</span></li>
+          <li style="border-color:rgba(245,242,235,0.1);color:#F5F2EB">Lead esperando há 4h <span style="color:var(--cta-on-dark)">Cliente perdido</span></li>
+          <li style="border-color:rgba(245,242,235,0.1);color:#F5F2EB">Follow-up não enviado <span style="color:var(--cta-on-dark)">Cliente perdido</span></li>
+          <li style="border-color:rgba(245,242,235,0.1);color:#F5F2EB">Equipe sobrecarregada <span style="color:var(--cta-on-dark)">Tempo médio: 3h</span></li>
+          <li style="border-color:rgba(245,242,235,0.1);color:#F5F2EB">"Já perguntei isso 3 vezes..." <span style="color:var(--cta-on-dark)">Cliente frustrado</span></li>
+        </ul>
       </div>
     </div>
-  </section>
-
-  <!-- COMO FUNCIONA -->
-  <section class="secao-tint" id="como-funciona" aria-labelledby="como-title">
-    <div class="container">
-      <h2 id="como-title">Como a CAPI CRM trabalha por você</h2>
-      <p class="sub">Quatro passos entre a primeira mensagem do lead e a venda fechada.</p>
-      <div class="steps">
-        <div class="step reveal in">
-          <span class="num">01</span>
-          <h3>Seus canais conectados</h3>
-          <p>Conecte o WhatsApp oficial e o Instagram em poucos cliques, com o histórico preservado.</p>
-        </div>
-        <div class="step reveal in">
-          <span class="num">02</span>
-          <h3>IA transcreve e organiza</h3>
-          <p>Cada novo contato vira um registro no CRM sem esforço manual.</p>
-        </div>
-        <div class="step reveal in">
-          <span class="num">03</span>
-          <h3>Atendimento automático funcionando</h3>
-          <p>A IA responde dúvidas, qualifica e faz follow-up no seu tom de voz.</p>
-        </div>
-        <div class="step reveal in">
-          <span class="num">04</span>
-          <h3>Você vende mais</h3>
-          <p>Seu time entra no momento certo, com o próximo passo já definido.</p>
-        </div>
-      </div>
+    <div>
+      <h2 style="color:#F5F2EB">O atendimento virou o gargalo do crescimento.</h2>
+      <ul class="lista-dor">
+        <li>✕ Leads sem resposta que viram vendas perdidas</li>
+        <li> Follow-ups esquecidos que custam dinheiro</li>
+        <li>✕ Equipe sobrecarregada sem tempo para vender</li>
+        <li>✕ Clientes frustrados que não voltam mais</li>
+      </ul>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ONBOARDING + VÍDEO -->
-  <section class="onboarding" aria-labelledby="onboarding-title">
-    <div class="container onboarding-video">
-      <h2 id="onboarding-title">Onboarding guiado e fluxos feitos para o seu jeito de vender</h2>
-      <p>Você não precisa descobrir tudo sozinho. O time acompanha a configuração do zero: canais, funil, cadências e agente de IA no seu contexto. Em poucos dias a operação roda do seu jeito, sem virar refém de manual. Também há o diagnóstico gratuito em poucos minutos.</p>
-      <a href="https://wa.me/5531992488696?text=Quero%20entender%20qual%20plano%20faz%20mais%20sentido%20para%20o%20meu%20neg%C3%B3cio." class="btn btn-primary" target="_blank" rel="noopener noreferrer">Quero entender qual plano faz mais sentido para o meu negócio</a>
+<section class="solucao">
+  <div class="container">
+    <h2>CAPI CRM resolve isso.</h2>
+    <p>Seus canais conectados. Sua IA preenchendo o CRM e organizando o funil. Seu atendimento rodando com follow-ups automáticos. Você focado em conversar e fechar vendas, não em caçar informação.</p>
+  </div>
+</section>
 
-      <h2 id="video-title" style="margin-top:4rem;font-size:clamp(1.4rem,2.2vw,1.85rem)">Veja a CAPI CRM em ação em poucos minutos</h2>
-      <p>Uma visão rápida de como conectar seus canais, ativar a IA e acompanhar suas conversas no painel.</p>
-
-      <div class="video-frame">
-        <button class="video-play" type="button" id="video-play" aria-describedby="video-note">
-          <span class="circulo"><svg class="ico" width="24" height="24" aria-hidden="true"><use href="#i-play"></use></svg></span>
-          <span>Ver demonstração</span>
-        </button>
-      </div>
-      <p class="video-note" id="video-note" hidden="" role="status">A gravação da demonstração ainda não está incorporada nesta página. <a href="https://wa.me/5531992488696?text=Quero%20receber%20a%20grava%C3%A7%C3%A3o%20da%20demonstra%C3%A7%C3%A3o%20da%20CAPI%20CRM." target="_blank" rel="noopener noreferrer">Peça a gravação no WhatsApp</a>.</p>
-      <p class="video-note">A CAPI CRM foi criada e testada por quem vive o WhatsApp: a indicação dela é apontada por parceiros e primeiros clientes.</p>
+<section>
+  <div class="container">
+    <h2>O que você recebe</h2>
+    <div class="grid-3">
+      <div class="card-feature"><h3>Central de conversas unificada</h3><p>Todas as mensagens de WhatsApp, Instagram, chat do site e email aparecem em uma única tela. Sua equipe não precisa mais alternar entre aplicativos.</p></div>
+      <div class="card-feature"><h3>Agente de atendimento com IA</h3><p>Responde perguntas comuns, qualifica leads identificando intenção de compra e atualiza o cadastro no CRM com dados relevantes, encaminhando conversas prontas para sua equipe fechar.</p></div>
+      <div class="card-feature"><h3>CRM completo para vendas</h3><p>Cada lead vira um registro com histórico de conversas, etapa no funil e próximas ações. A IA ajuda a manter esses dados atualizados à medida que as conversas acontecem.</p></div>
+      <div class="card-feature"><h3>Funil de conversão visual</h3><p>Veja quantos leads estão em cada etapa: novo contato, em negociação, proposta enviada, fechamento. Identifique gargalos e ajuste sua estratégia.</p></div>
+      <div class="card-feature"><h3>Automações programáveis</h3><p>Crie sequências automáticas: envie lembretes após 24h sem resposta, mova leads entre etapas, dispare mensagens de boas-vindas. Trabalha sozinho 24/7.</p></div>
+      <div class="card-feature"><h3>Relatórios de desempenho</h3><p>Acompanhe volume de conversas, tempo médio de resposta, taxa de conversão por canal, leads gerados e vendas fechadas. Dados atualizados em tempo real.</p></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- PLANOS -->
-  <section id="planos" aria-labelledby="planos-title">
-    <div class="container">
-      <span class="eyebrow">Planos</span>
-      <h2 id="planos-title">Escolha seu plano</h2>
-      <p class="sub">Sem fidelidade. Sem surpresa na fatura. Cancele quando quiser.</p>
+<section id="como-funciona">
+  <div class="container">
+    <h2>Como a CAPI CRM trabalha por você</h2>
+    <p class="sub">A CAPI CRM integra seus canais, usa IA para manter o CRM em dia e automatiza partes do fluxo de vendas, para que sua equipe foque onde faz mais diferença: nas conversas.</p>
+    <div class="steps">
+      <div class="step"><span>01</span><h3>Seus canais conectados</h3><p>Mensagens unificadas de múltiplos canais em um único painel. Cada novo contato vira um registro no CRM sem esforço manual.</p></div>
+      <div class="step"><span>02</span><h3>IA treinada no seu negócio</h3><p>A IA aprende seus produtos, preços, objeções mais comuns e forma de falar. A partir disso, extrai dados das conversas e preenche os campos importantes do CRM e do funil.</p></div>
+      <div class="step"><span>03</span><h3>Atendimento automático funcionando</h3><p>Respostas instantâneas, leads qualificados e fluxos de follow-up disparando sozinhos. Você acompanha o funil em tempo real e intervém quando faz diferença.</p></div>
+      <div class="step"><span>04</span><h3>Você vendendo mais</h3><p>Sua equipe recebe leads quentes, com histórico e contexto organizados. Menos tempo alimentando sistema, mais tempo conversando e fechando negócios.</p></div>
+    </div>
+  </div>
+</section>
 
-      <div class="planos-grid">
-        <article class="card-plano">
-          <h3>Solo</h3>
-          <p class="plano-sub">Para quem atende sozinho</p>
-          <div class="preco">R$ 197<span>/mês</span></div>
-          <p class="plano-tag">Sem surpresas.</p>
-          <ul class="lista-planos">
-            <li>✔ 1 usuário e 1 canal incluído.</li>
-            <li>✔ Central de conversas unificada.</li>
-            <li>✔ Transcrição de áudios automática.</li>
-            <li>✔ Agente IA básico para responder dúvidas frequentes e preencher campos do CRM.</li>
-            <li>✔ Funil visual e relatórios essenciais.</li>
-            <li>✔ Suporte por e-mail e WhatsApp com SLA de até 24h úteis.</li>
-          </ul>
-          <a href="https://wa.me/5531992488696?text=Quero%20assinar%20o%20plano%20Solo%20da%20CAPI%20CRM." class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Assinar Solo</a>
-        </article>
+<section class="onboarding-video">
+  <div class="container">
+    <h2>Onboarding guiado e fluxos feitos para o seu jeito de vender</h2>
+    <p>Você não precisa descobrir tudo sozinho. No onboarding, montamos junto com você os fluxos de atendimento e vendas, os campos essenciais do CRM e os modelos de mensagens que fazem sentido para o seu jeito de falar.</p>
+    <p>Em seguida, ajustamos a inteligência artificial para preencher o CRM do jeito que sua operação precisa. À medida que você usa a plataforma, revisamos seus fluxos, afinamos automações e simplificamos mensagens para manter tudo acessível, rápido e fácil de entender.</p>
+    <a href="diagnostico.html" class="btn-primary">Quero configurar meu fluxo com ajuda da CAPI CRM</a>
+  </div>
+</section>
 
-        <article class="card-plano destaque">
-          <span class="selo">Mais popular</span>
-          <h3>Pro</h3>
-          <p class="plano-sub">Para times que estão crescendo</p>
-          <div class="preco">R$ 597<span>/mês</span></div>
-          <p class="plano-tag">O mais escolhido.</p>
-          <ul class="lista-planos">
-            <li>✔ 5 usuários e 3 canais incluídos.</li>
-            <li>✔ Tudo do plano Solo.</li>
-            <li>✔ Follow-up automático e cadências.</li>
-            <li>✔ Motor UAI avançado como adicional por R$ 697 — qualificação completa e fluxos sob medida.</li>
-            <li>✔ Usuários adicionais (R$ 147 cada).</li>
-            <li>✔ Relatórios de desempenho completos.</li>
-            <li>✔ Suporte prioritário.</li>
-          </ul>
-          <a href="https://wa.me/5531992488696?text=Quero%20assinar%20o%20plano%20Pro%20da%20CAPI%20CRM." class="btn btn-primary" target="_blank" rel="noopener noreferrer">Assinar Pro</a>
-        </article>
+<section>
+  <div class="container">
+    <h2>Veja a CAPI CRM em ação em poucos minutos</h2>
+    <p class="sub">Assista a uma demonstração rápida e veja como a IA preenche o CRM, organiza o funil e ajuda sua equipe a responder mais rápido sem burocracia.</p>
+    <div class="video-wrapper">
+      <iframe src="about:blank" title="Demonstração CAPI CRM" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
 
-        <article class="card-plano">
-          <h3>Escala</h3>
-          <p class="plano-sub">Para operações que não podem parar</p>
-          <div class="preco">R$ 1.197<span>/mês</span></div>
-          <p class="plano-tag">Sua operação cresce.</p>
-          <ul class="lista-planos">
-            <li>✔ Usuários e canais conforme a sua operação.</li>
-            <li>✔ Tudo do plano Pro.</li>
-            <li>✔ Motor UAI incluído.</li>
-            <li>✔ Onboarding guiado e setup assistido.</li>
-            <li>✔ Acompanhamento dedicado da conta.</li>
-            <li>✔ Suporte prioritário.</li>
-          </ul>
-          <a href="https://wa.me/5531992488696?text=Quero%20falar%20sobre%20o%20plano%20Escala%20da%20CAPI%20CRM." class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Falar com vendas</a>
-        </article>
+<section class="solucao">
+  <div class="container">
+    <h2>CAPI CRM não é mais um chatbot.</h2>
+    <p>Automatize tarefas repetitivas e entregue à sua equipe leads com contexto, histórico e próximo passo definido.</p>
+  </div>
+</section>
+
+<section id="planos">
+  <div class="container">
+    <h2>Escolha seu plano</h2>
+    <p class="sub">Crescimento planejado. Transparência total. Sem surpresas.</p>
+    <div class="grid-3">
+
+      <div class="card-plano">
+        <h3>Solo</h3>
+        <p class="desc">Para começar com o essencial, sem caos.</p>
+        <div class="preco">R$ 197<span>/mês</span></div>
+        <ul class="lista-planos">
+          <li>✔ Teste gratuito de 7 dias com 1 usuário e 1 canal.</li>
+          <li>✔ CRM com funil de vendas e central de conversas integrada ao WhatsApp.</li>
+          <li>✔ Automações simples de configurar para follow-ups e lembretes.</li>
+          <li>✔ Agente IA básico para responder dúvidas frequentes e preencher campos do CRM.</li>
+          <li>✔ Cadência básica para nunca perder o fio da meada.</li>
+          <li>✔ Contatos e mensagens ilimitados.</li>
+          <li>✔ Suporte por e-mail e WhatsApp com SLA de até 24h úteis.</li>
+          <li>＋ Expansível: +1 usuário adicional (R$ 147).</li>
+        </ul>
+        <a href="http://app.capicrm.ia.br/enrollment/new?product=CAPI+Solo" class="btn-secondary" style="width:100%;text-align:center">Escolher Solo</a>
       </div>
 
-      <div class="adicionais">
-        <h3>Adicionais</h3>
-        <p>Precisa de algo além do que está incluído no seu plano?</p>
-        <div class="grid-add-ons">
-          <div><strong>Usuário adicional</strong>R$ 147</div>
-          <div><strong>Canal adicional</strong>R$ 97</div>
-          <div><strong>Motor UAI avançado (só Pro)</strong>R$ 697</div>
-          <div><strong>Setup adicional</strong>R$ 97</div>
-        </div>
-        <p class="nota-planos">Mais de 10 canais ou dúvida sobre limites? Fale com o time no WhatsApp.</p>
+      <div class="card-plano destaque">
+        <span class="badge-destaque">Mais escolhido</span>
+        <h3>Pro</h3>
+        <p class="desc">Para times que querem acelerar vendas.</p>
+        <div class="preco">R$ 597<span>/mês</span></div>
+        <ul class="lista-planos">
+          <li>✔ Tudo do plano Solo.</li>
+          <li>✔ 3 usuários e 2 canais incluídos.</li>
+          <li>✔ Conversões avançadas e etapas de funil avançadas.</li>
+          <li>✔ Relatórios estratégicos e acompanhamento de implementação.</li>
+          <li>✔ Suporte prioritário no WhatsApp.</li>
+          <li>✔ Motor UAI avançado como adicional por R$ 697 — qualificação completa e fluxos sob medida.</li>
+          <li>✔ Gestão de redes sociais como adicional por R$ 97.</li>
+          <li>＋ Expansível: +2 usuários adicionais (R$ 147 cada).</li>
+        </ul>
+        <a href="http://app.capicrm.ia.br/enrollment/new?product=CAPI+Pro" class="btn-primary" style="width:100%;text-align:center">Escolher Pro</a>
       </div>
-    </div>
-  </section>
 
-  <!-- SEGURANÇA -->
-  <section class="secao-tint seguranca" aria-labelledby="seguranca-title">
-    <div class="container">
-      <h2 id="seguranca-title">Segurança e conformidade</h2>
-      <div class="grid-4">
-        <article class="card-feature">
-          <svg class="ico" width="22" height="22" aria-hidden="true"><use href="#i-shield"></use></svg>
-          <h3>API oficial do WhatsApp</h3>
-          <p>Conexão pela API oficial do WhatsApp Business, sem risco de bloqueio por automação irregular.</p>
-        </article>
-        <article class="card-feature">
-          <svg class="ico" width="22" height="22" aria-hidden="true"><use href="#i-lock"></use></svg>
-          <h3>🔐 Criptografia e backups</h3>
-          <p>Dados criptografados em trânsito e em repouso, com backups regulares da sua operação.</p>
-        </article>
-        <article class="card-feature">
-          <svg class="ico" width="22" height="22" aria-hidden="true"><use href="#i-circle-check"></use></svg>
-          <h3>✅ Conformidade LGPD</h3>
-          <p>Tratamento de dados alinhado à LGPD, com controle de acesso por usuário e registro de atividades.</p>
-        </article>
-        <article class="card-feature">
-          <svg class="ico" width="22" height="22" aria-hidden="true"><use href="#i-users"></use></svg>
-          <h3>👥 Controle de acesso</h3>
-          <p>Cada pessoa vê apenas o que precisa: permissões por equipe, fila e canal.</p>
-        </article>
+      <div class="card-plano">
+        <h3>Escala</h3>
+        <p class="desc">Para operações que precisam de mais fôlego.</p>
+        <div class="preco">R$ 1.197<span>/mês</span></div>
+        <ul class="lista-planos">
+          <li>✔ Tudo do plano Pro.</li>
+          <li>✔ 5 usuários e 3 canais incluídos.</li>
+          <li>✔ Agente IA (Motor UAI) incluído — qualifica e preenche o CRM sozinho.</li>
+          <li>✔ Gestão de redes sociais incluída.</li>
+          <li>✔ Treinamento e ajustes de IA sob medida para o seu time.</li>
+          <li>✔ Café mensal de resultados (acompanhamento estratégico).</li>
+          <li>✔ Expansão conforme o time cresce.</li>
+        </ul>
+        <a href="http://app.capicrm.ia.br/enrollment/new?product=CAPI+Escala" class="btn-secondary" style="width:100%;text-align:center">Escolher Escala</a>
       </div>
-      <p class="sub" style="margin-top:2rem">Dúvidas sobre segurança? <a href="https://wa.me/5531992488696?text=D%C3%BAvidas%20sobre%20seguran%C3%A7a%20na%20CAPI%20CRM." target="_blank" rel="noopener noreferrer">Fale conosco no WhatsApp</a>.</p>
-    </div>
-  </section>
 
-  <!-- CTA FINAL -->
-  <section class="cta-final">
-    <div class="container">
-      <h2>Comece a vender melhor hoje — sem sobrecarregar seu time.</h2>
-      <p>Teste 7 dias, sem cartão. Se não fizer sentido, você não segue.</p>
-      <a href="https://wa.me/5531992488696?text=Quero%20come%C3%A7ar%20na%20CAPI%20CRM." class="btn btn-primary" target="_blank" rel="noopener noreferrer">Começar agora
-        <svg class="ico" width="18" height="18" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
-      </a>
     </div>
-  </section>
+    <p class="text-center" style="margin-top:2rem;color:var(--text-soft);font-size:0.9rem">Todos os planos incluem contatos e mensagens. • Você começa simples. O crescimento acontece no seu ritmo.</p>
+
+    <h3 style="text-align:center;font-family:'Sora',sans-serif;margin-top:3rem">Adicionais</h3>
+    <p class="sub">Personalize a CAPI CRM conforme sua operação cresce.</p>
+    <div class="grid-add-ons">
+      <div><strong>Usuário adicional</strong>+R$ 147<br><small>Limite: +1 Solo • +2 Pro</small></div>
+      <div><strong>Canal adicional</strong>+R$ 97</div>
+      <div><strong>Motor UAI avançado (só Pro)</strong>R$ 697</div>
+      <div><strong>Redes sociais (só Pro)</strong>R$ 97</div>
+    </div>
+    <p class="text-center"><a href="diagnostico.html" class="btn-text">Precisa de algo sob medida? Fale com a gente →</a></p>
+  </div>
+</section>
+
+<section class="seguranca">
+  <div class="container">
+    <h2>Segurança e conformidade</h2>
+    <div class="grid-4">
+      <div class="card-feature"><h3>🔒 LGPD e dados</h3><p>Seus dados e os de seus clientes são tratados conforme a Lei Geral de Proteção de Dados. Você é o controlador; nós somos operadores. Exportação e eliminação de dados disponíveis a qualquer momento.</p></div>
+      <div class="card-feature"><h3>🔐 Criptografia e backups</h3><p>Dados criptografados em trânsito (HTTPS) e em repouso. Backups diários automáticos com retenção de 30 dias. Infraestrutura em data centers brasileiros.</p></div>
+      <div class="card-feature"><h3>✅ API oficial do WhatsApp</h3><p>Integração via Meta Business Platform oficial. Sem risco de banimento por uso de WhatsApp não-oficial. Sua conta comercial protegida.</p></div>
+      <div class="card-feature"><h3>⚖️ Conformidade</h3><p>Termos de Uso, Política de Privacidade e Declaração de Acessibilidade publicados. Suporte humano por WhatsApp e e-mail com SLA definido por plano.</p></div>
+    </div>
+    <p class="text-center" style="margin-top:2rem">Dúvidas sobre segurança? <a href="mailto:contato@capicrm.ia.br">Fale conosco</a></p>
+  </div>
+</section>
+
+<section class="cta-final">
+  <div class="container">
+    <h2>Comece a vender melhor hoje –<br>sem sobrecarregar seu time.</h2>
+    <p>Ative sua operação em minutos e deixe a IA cuidar do CRM e do funil para você.</p>
+    <a href="diagnostico.html" class="btn-primary">Agendar diagnóstico gratuito</a>
+  </div>
+</section>
 
 </main>
 
@@ -483,59 +337,40 @@ depois(selo,editor?500:1100);
   <div class="container">
     <div class="footer-grid">
       <div>
-        <a href="#top" class="logo">CAPI <span class="crm">CRM</span><span class="dot">.</span></a>
-        <p>A primeira Central de Atendimento desenhada para o seu WhatsApp. A Capi organiza, transcreve e acelera o fechamento nos bastidores.</p>
-        <ul style="gap:0.4rem">
-          <li><a href="https://www.instagram.com/capicrm" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-          <li><a href="https://www.linkedin.com/company/capicrm" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-          <li><a href="https://bsky.app/profile/capicrm.ia.br" target="_blank" rel="noopener noreferrer">Bluesky</a></li>
-        </ul>
+        <h4>CAPI <span style="color:var(--brand-primary);font-weight:500">CRM</span><span style="color:var(--brand-cta)">.</span></h4>
+        <p>Plataforma completa de atendimento e vendas com inteligência artificial para empresas que querem crescer.</p>
       </div>
       <div>
-        <h4>Produto</h4>
-        <ul>
-          <li><a href="#solucoes">Soluções</a></li>
-          <li><a href="#como-funciona">Como funciona</a></li>
-          <li><a href="#planos">Planos</a></li>
-          <li><a href="#planos">Assinar</a></li>
-        </ul>
+        <h4>Navegação</h4>
+        <a href="#solucoes">Soluções</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#planos">Planos</a>
+        <a href="diagnostico.html">Contato</a>
       </div>
       <div>
         <h4>Institucional</h4>
-        <ul>
-          <li><a href="#planos">Adicionais</a></li>
-          <li><a href="#seguranca-title">Segurança</a></li>
-          <li><a href="#onboarding-title">Onboarding</a></li>
-          <li><a href="https://wa.me/5531992488696" target="_blank" rel="noopener noreferrer">Contato</a></li>
-        </ul>
+        <a href="/termos-de-uso.html">Termos de Uso</a>
+        <a href="/politica-de-privacidade.html">Política de Privacidade</a>
+        <a href="/acessibilidade.html">Acessibilidade</a>
       </div>
       <div>
         <h4>Novidades</h4>
-        <p style="margin-bottom:1rem">Quer receber as novidades do produto e do atendimento?</p>
-        <a href="https://wa.me/5531992488696?text=Quero%20receber%20as%20novidades%20da%20CAPI%20CRM." class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">Fale conosco no WhatsApp</a>
+        <p>Receba atualizações sobre o produto.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault()">
+          <input type="email" placeholder="seu@email.com" aria-label="Seu e-mail">
+          <button type="submit">Assinar</button>
+        </form>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span id="ano">2026</span> CAPI CRM. Todos os direitos reservados.</span>
-      <span>Feito para quem vende no WhatsApp.</span>
-      <span class="downloads">Arquivos finais (v1.2.0):
-        <a href="#" id="baixar-index" data-download="index" download="index.html">index.html</a> ·
-        <a href="#" id="baixar-style" data-download="css" download="style.css">style.css</a> ·
-        <a href="#" id="baixar-main" data-download="js" download="main.js">main.js</a>
-      </span>
-      
+      <p>© 2027 CAPI CRM. Todos os direitos reservados. • CNPJ: 58.345.111/0001-10<br>Feito com 💜 em Minas Gerais <span id="mineiro-icon"></span></p>
+      <a href="#top">Voltar ao topo ↑</a>
     </div>
   </div>
 </footer>
 
-<a class="whats-flutuante" href="https://wa.me/5531992488696?text=Ol%C3%A1%21%20Quero%20falar%20com%20a%20CAPI%20CRM." aria-label="Falar com a CAPI CRM no WhatsApp" target="_blank" rel="noopener noreferrer">
-  <svg class="ico" width="26" height="26" aria-hidden="true"><use href="#i-chat"></use></svg>
-</a>
+<a href="https://wa.me/5531992488696" class="whats-flutuante" aria-label="Falar no WhatsApp">💬</a>
 
 <script src="main.js"></script>
-
-
-
-
-<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><!--rogue:icons--><!-- Icons: lucide (ISC), partly derived from Feather (MIT). --><defs><symbol id="i-circle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></symbol></defs></svg>
-<protonpass-root-a531 data-protonpass-role="root" data-protonpass-theme="os"></protonpass-root-a531><rogue-selo data-rogue-preview-selo="" style="appearance: initial !important; color-scheme: initial !important; math-depth: initial !important; ruby-position: initial !important; writing-mode: initial !important; font-family: initial !important; font-feature-settings: initial !important; font-kerning: initial !important; font-optical-sizing: initial !important; font-palette: initial !important; font-size: initial !important; font-size-adjust: initial !important; font-style: initial !important; font-synthesis-small-caps: initial !important; font-synthesis-style: initial !important; font-synthesis-weight: initial !important; font-variant-alternates: initial !important; font-variant-caps: initial !important; font-variant-east-asian: initial !important; font-variant-emoji: initial !important; font-variant-ligatures: initial !important; font-variant-numeric: initial !important; font-variant-position: initial !important; font-variation-settings: initial !important; font-weight: initial !important; font-width: initial !important; text-orientation: initial !important; text-rendering: initial !important; zoom: initial !important; -webkit-font-smoothing: initial !important; -webkit-locale: initial !important; -webkit-text-size-adjust: initial !important; -webkit-text-zoom: initial !important; letter-spacing: initial !important; text-autospace: initial !important; text-spacing-trim: initial !important; word-spacing: initial !important; background: initial !important; mask: initial !important; accent-color: initial !important; place-content: initial !important; place-items: initial !important; place-self: initial !important; alignment-baseline: initial !important; anchor-name: initial !important; anchor-scope: initial !important; animation-composition: initial !important; animation: initial !important; animation-trigger: initial !important; aspect-ratio: initial !important; backdrop-filter: initial !important; backface-visibility: initial !important; background-blend-mode: initial !important; baseline-shift: initial !important; baseline-source: initial !important; line-clamp: initial !important; block-step: initial !important; border-collapse: initial !important; box-shadow: initial !important; box-sizing: initial !important; break-after: initial !important; break-before: initial !important; break-inside: initial !important; buffered-rendering: initial !important; caption-side: initial !important; caret-color: initial !important; clear: initial !important; clip: initial !important; clip-rule: initial !important; color: initial !important; color-interpolation: initial !important; color-interpolation-filters: initial !important; column-count: initial !important; column-fill: initial !important; gap: initial !important; column-rule-color: initial !important; column-rule-style: initial !important; column-rule-width: initial !important; column-span: initial !important; column-width: initial !important; contain: initial !important; container-name: initial !important; container-type: initial !important; content: initial !important; content-visibility: initial !important; counter-increment: initial !important; counter-reset: initial !important; counter-set: initial !important; cursor: initial !important; cx: initial !important; cy: initial !important; d: initial !important; dominant-baseline: initial !important; dynamic-range-limit: initial !important; empty-cells: initial !important; field-sizing: initial !important; fill: initial !important; fill-opacity: initial !important; fill-rule: initial !important; fit-tolerance: initial !important; flex: initial !important; flex-flow: initial !important; flex-line-count: initial !important; flood-color: initial !important; flood-opacity: initial !important; glyph-orientation-vertical: initial !important; grid: initial !important; grid-column-end: initial !important; grid-column-start: initial !important; grid-row-end: initial !important; grid-row-start: initial !important; hanging-punctuation: initial !important; hyphenate-character: initial !important; hyphenate-limit-lines: initial !important; hyphens: initial !important; image-orientation: initial !important; image-rendering: initial !important; input-security: initial !important; isolation: initial !important; lighting-color: initial !important; line-break: initial !important; line-fit-edge: initial !important; line-height: initial !important; link-parameters: initial !important; list-style: initial !important; margin-trim: initial !important; marker: initial !important; mask-composite: initial !important; mask-mode: initial !important; mask-size: initial !important; mask-type: initial !important; math-shift: initial !important; math-style: initial !important; mix-blend-mode: initial !important; object-fit: initial !important; object-position: initial !important; object-view-box: initial !important; offset-anchor: initial !important; offset-distance: initial !important; offset-path: initial !important; offset-position: initial !important; offset-rotate: initial !important; order: initial !important; orphans: initial !important; outline: initial !important; outline-offset: initial !important; overflow-anchor: initial !important; overflow-clip-margin: initial !important; overflow-wrap: initial !important; page: initial !important; paint-order: initial !important; perspective: initial !important; perspective-origin: initial !important; position-anchor: initial !important; position-area: initial !important; position-try: initial !important; position-visibility: initial !important; print-color-adjust: initial !important; quotes: initial !important; r: initial !important; resize: initial !important; rotate: initial !important; ruby-align: initial !important; ruby-overhang: initial !important; rx: initial !important; ry: initial !important; scale: initial !important; scroll-behavior: initial !important; scroll-snap-align: initial !important; scroll-snap-stop: initial !important; scroll-snap-type: initial !important; scroll-timeline: initial !important; scrollbar-color: initial !important; scrollbar-gutter: initial !important; scrollbar-width: initial !important; shape-image-threshold: initial !important; shape-margin: initial !important; shape-outside: initial !important; shape-rendering: initial !important; speak-as: initial !important; stop-color: initial !important; stop-opacity: initial !important; stroke: initial !important; stroke-color: initial !important; stroke-dasharray: initial !important; stroke-dashoffset: initial !important; stroke-linecap: initial !important; stroke-linejoin: initial !important; stroke-miterlimit: initial !important; stroke-opacity: initial !important; stroke-width: initial !important; tab-size: initial !important; table-layout: initial !important; text-align: initial !important; text-align-last: initial !important; text-anchor: initial !important; text-box: initial !important; text-combine-upright: initial !important; text-decoration: initial !important; text-decoration-inset: initial !important; text-decoration-skip-ink: initial !important; text-emphasis-color: initial !important; text-emphasis-position: initial !important; text-emphasis-style: initial !important; text-group-align: initial !important; text-indent: initial !important; text-justify: initial !important; text-overflow: initial !important; text-shadow: initial !important; text-transform: initial !important; text-underline-offset: initial !important; text-underline-position: initial !important; white-space: initial !important; text-wrap: initial !important; timeline-scope: initial !important; timeline-trigger-activation-range: initial !important; timeline-trigger-active-range: initial !important; timeline-trigger-name: initial !important; timeline-trigger-source: initial !important; touch-action: initial !important; transform-box: initial !important; transform-origin: initial !important; transform-style: initial !important; transition: initial !important; translate: initial !important; trigger-scope: initial !important; user-select: initial !important; vector-effect: initial !important; vertical-align: initial !important; view-timeline: initial !important; view-transition-class: initial !important; view-transition-name: initial !important; widows: initial !important; will-change: initial !important; word-break: initial !important; wrap-inside: initial !important; x: initial !important; y: initial !important; -apple-color-filter: initial !important; -apple-pay-button-style: initial !important; -apple-pay-button-type: initial !important; -apple-visual-effect: initial !important; hyphenate-limit-chars: initial !important; -internal-text-autosizing-status: initial !important; -webkit-backdrop-filter: initial !important; -webkit-background-clip: initial !important; -webkit-background-origin: initial !important; border-spacing: initial !important; -webkit-box-align: initial !important; -webkit-box-decoration-break: initial !important; -webkit-box-direction: initial !important; -webkit-box-flex: initial !important; -webkit-box-flex-group: initial !important; -webkit-box-lines: initial !important; -webkit-box-ordinal-group: initial !important; -webkit-box-orient: initial !important; -webkit-box-pack: initial !important; -webkit-box-reflect: initial !important; -webkit-box-shadow: initial !important; -webkit-column-axis: initial !important; -webkit-column-progression: initial !important; -webkit-cursor-visibility: initial !important; -webkit-font-size-delta: initial !important; -webkit-initial-letter: initial !important; -webkit-line-align: initial !important; -webkit-line-box-contain: initial !important; -webkit-line-clamp: initial !important; -webkit-line-grid: initial !important; -webkit-line-snap: initial !important; -webkit-marquee-direction: initial !important; -webkit-marquee-increment: initial !important; -webkit-marquee-repetition: initial !important; -webkit-marquee-speed: initial !important; -webkit-marquee-style: initial !important; -webkit-mask: initial !important; -webkit-mask-composite: initial !important; -webkit-mask-source-type: initial !important; -webkit-nbsp-mode: initial !important; -webkit-rtl-ordering: initial !important; -webkit-ruby-position: initial !important; -webkit-tap-highlight-color: initial !important; -webkit-text-combine: initial !important; -webkit-text-decorations-in-effect: initial !important; -webkit-text-fill-color: initial !important; -webkit-text-security: initial !important; -webkit-text-stroke-color: initial !important; -webkit-text-stroke-width: initial !important; -webkit-user-drag: initial !important; -webkit-user-modify: initial !important; -webkit-user-select: initial !important; border-radius: initial !important; contain-intrinsic-size: initial !important; corner-shape: initial !important; overflow: initial !important; overscroll-behavior: initial !important; scroll-margin: initial !important; scroll-padding: initial !important; block-size: initial !important; border-block: initial !important; border-end-end-radius: initial !important; border-end-start-radius: initial !important; border-inline: initial !important; border-start-end-radius: initial !important; border-start-start-radius: initial !important; contain-intrinsic-block-size: initial !important; contain-intrinsic-inline-size: initial !important; corner-block-end-shape: initial !important; corner-block-start-shape: initial !important; inline-size: initial !important; inset-block: initial !important; inset-inline: initial !important; margin-block: initial !important; margin-inline: initial !important; max-block-size: initial !important; max-inline-size: initial !important; min-block-size: initial !important; min-inline-size: initial !important; overflow-block: initial !important; overflow-inline: initial !important; overscroll-behavior-block: initial !important; overscroll-behavior-inline: initial !important; padding-block: initial !important; padding-inline: initial !important; scroll-margin-block: initial !important; scroll-margin-inline: initial !important; scroll-padding-block: initial !important; scroll-padding-inline: initial !important; position: fixed !important; display: block !important; visibility: visible !important; opacity: 1 !important; margin: 0px !important; padding: 0px !important; border: 0px !important; width: auto !important; height: auto !important; max-width: none !important; max-height: none !important; min-width: 0px !important; min-height: 0px !important; clip-path: none !important; filter: none !important; float: none !important; z-index: 2147483600 !important; pointer-events: auto !important; left: 16px !important; right: auto !important; top: auto !important; bottom: max(16px,env(safe-area-inset-bottom)) !important; transform: none !important;"></rogue-selo></body></html>
+</body>
+</html>
