@@ -218,7 +218,7 @@ width: 40px; height: 40px; line-height: 40px; border-radius: 50%; font-weight: 7
 .video-wrapper {
 position: relative;
 width: 100%;
-max-width: 800px;
+max-width: 700px;
 margin: 2rem auto;
 padding-bottom: 56.25%;
 height: 0;
