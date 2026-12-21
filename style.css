@@ -342,8 +342,30 @@ background: var(--brand-cta); color: #fff; padding: 0.3rem 1rem; border-radius: 
 .site-footer p { color: rgba(245,242,235,0.7); font-size: 0.9rem; }
 .site-footer a { display: block; color: rgba(245,242,235,0.7); text-decoration: none; padding: 0.3rem 0; font-size: 0.9rem; transition: color 0.2s; }
 .site-footer a:hover { color: #F5F2EB; }
-.footer-social { display: flex; gap: 1rem; margin-top: 1rem; }
-.footer-social a { display: inline; padding: 0; }
+.footer-social {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(245,242,235,0.08);
+  color: rgba(245,242,235,0.7);
+  transition: all 0.2s ease;
+}
+.footer-social a:hover {
+  background: var(--brand-cta);
+  color: #fff;
+  transform: translateY(-2px);
+}
+.footer-social svg {
+  display: block;
+}
 .newsletter-form { display: flex; gap: 0.5rem; margin-top: 1rem; }
 .newsletter-form input {
 flex: 1; padding: 0.6rem; border: 1px solid rgba(245,242,235,0.3); border-radius: 6px;
