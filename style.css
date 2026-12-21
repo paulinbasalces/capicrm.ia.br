@@ -219,14 +219,14 @@ width: 40px; height: 40px; line-height: 40px; border-radius: 50%; font-weight: 7
   position: relative;
   width: 100%;
   max-width: 800px;
+  aspect-ratio: 16 / 9;
+  box-sizing: border-box;
   margin: 2rem auto;
-  padding-bottom: 56.25%; /* 16:9 */
-  height: 0;
   overflow: hidden;
-  border-radius: 16px;
-  background: var(--card-bg);
-  border: 2px solid var(--border-soft);
-  box-shadow: 0 10px 40px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.04);
+  border-radius: 20px;
+  background: #000;
+  border: 1px solid var(--border-soft);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.16), 0 8px 24px rgba(0,0,0,0.10);
 }
 .video-wrapper iframe {
   position: absolute;
