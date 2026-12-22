@@ -1,8 +1,10 @@
 /*
   ═══════════════════════════════════════════════════════════
-  ÚLTIMA MODIFICAÇÃO: 21/12/2026 — 16:15 (horário de Brasília)
+  ÚLTIMA MODIFICAÇÃO: 22/12/2026 — 10:54 (horário de Brasília)
   Autor: Paulin Basalces / Estúdio Basalces
   Projeto: CAPI CRM - Landing Page
+  Alterações: WhatsApp do diagnóstico unificado com o número
+  dos links da home.
   ═══════════════════════════════════════════════════════════
 */
 // ============================================
@@ -13,7 +15,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // 1. CONFIGURAÇÕES
 const CONFIG = {
 WEBHOOK_URL: 'https://script.google.com/macros/s/1me6_txbUCL_HC-HlLD71bfncgzpOOlhLcnOsTktnxAFi5GDTsSR_MNBm/exec',
-WHATSAPP: '5531984470001'
+WHATSAPP: '5531992488696'
 };
 // 2. MÁSCARA DE TELEFONE
 const inputWhats = document.getElementById('whats');

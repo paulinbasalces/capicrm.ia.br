@@ -1,9 +1,12 @@
 /*
   ═══════════════════════════════════════════════════════════
-  ÚLTIMA MODIFICAÇÃO: 21/12/2026 — 16:15 (horário de Brasília)
+  ÚLTIMA MODIFICAÇÃO: 22/12/2026 — 10:54 (horário de Brasília)
   Autor: Paulin Basalces / Estúdio Basalces
   Projeto: CAPI CRM - Landing Page
   Layout: Baseado no design Rogue (referência visual aprovada)
+  Alterações: dark mode corrigido (variáveis de texto suave/claro
+  e bordas no tema escuro), vídeo em aspect-ratio 16/9 com
+  box-sizing: border-box, cantos arredondados e sombra.
   ═══════════════════════════════════════════════════════════
 */
 :root {
@@ -140,7 +143,7 @@ max-width: 600px;
 .card-nicho {
 background: var(--card-bg); border: 1px solid var(--border-soft); border-radius: 8px;
 padding: 0.8rem 1.5rem; cursor: pointer; font-weight: 500; color: var(--brand-primary-dark);
-transition: all 0.2s; font-family: inherit; font-size: 0.95rem;
+transition: all 0.2s; font-family: inherit; font-size: 0.95rem; text-decoration: none; display: inline-block;
 }
 .card-nicho:hover { border-color: var(--brand-primary); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
 /* SEÇÕES GERAIS */
@@ -217,10 +220,10 @@ width: 40px; height: 40px; line-height: 40px; border-radius: 50%; font-weight: 7
 .video-section { text-align: center; padding: 4rem 0; }
 .video-wrapper {
   position: relative;
+  box-sizing: border-box;
   width: 100%;
   max-width: 800px;
   aspect-ratio: 16 / 9;
-  box-sizing: border-box;
   margin: 2rem auto;
   overflow: hidden;
   border-radius: 20px;
@@ -230,12 +233,12 @@ width: 40px; height: 40px; line-height: 40px; border-radius: 50%; font-weight: 7
 }
 .video-wrapper iframe {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
   border: none;
-  border-radius: 14px;
+  border-radius: inherit;
 }
 .video-placeholder {
   background: var(--card-bg);
@@ -411,12 +414,18 @@ body.dark {
 --text-body: rgba(245,242,235,0.85); --text-soft: rgba(245,242,235,0.7);
 --card-bg: #2E2E2E; --header-bg: rgba(35,35,35,0.92); --border-soft: #3D3D3D;
 --alert-bg: rgba(204,85,0,0.12); --alert-border: rgba(229,138,78,0.4); --alert-text: #E58A4E;
+--text-faint: rgba(245,242,235,0.55);
 }
 body.dark .logo { color: #F5F2EB; }
 body.dark .logo .crm { color: #A9C3A0; }
 body.dark .site-header nav a { color: #A9C3A0; }
 body.dark .btn-secondary { background: transparent; color: #C9D8C2; border-color: rgba(245,242,235,0.5); }
 body.dark .btn-secondary:hover { background: rgba(245,242,235,0.08); }
+body.dark .hero .badge,
+body.dark .mockup-status { color: #A9C3A0; }
+body.dark .dor,
+body.dark .steps-section,
+body.dark .site-footer { border-top: 1px solid #3D3D3D; border-bottom: 1px solid #3D3D3D; }
 /* RESPONSIVO */
 @media (max-width: 900px) {
 .hero-grid {
