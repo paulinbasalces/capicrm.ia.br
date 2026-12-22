@@ -1,3 +1,11 @@
+<!-- 
+  ═══════════════════════════════════════════════════════════
+  ÚLTIMA MODIFICAÇÃO: 22/12/2026 — 16:22 (horário de Brasília)
+  Autor: Paulin Basalces / Estúdio Basalces
+  Projeto: CAPI CRM
+  Alterações: CTA de saída para saude.html após resultado, WhatsApp unificado, og:url/og:image corrigidos.
+  ═══════════════════════════════════════════════════════════
+-->
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -5,10 +13,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://capicrm.ia.br/" /> <!-- Mude para diagnostico.html na outra página -->
+<meta property="og:url" content="https://capicrm.ia.br/calculadora-saude.html" />
 <meta property="og:title" content="CAPI CRM | Atendimento que vende. Escala que cresce." />
 <meta property="og:description" content="O CAPI CRM centraliza seu WhatsApp e Instagram. O Motor UAI preenche o CRM, faz o follow-up e entrega a venda quente pro seu time." />
-<meta property="og:image" content="https://capicrm.ia.br/assets/og-image-capi.jpg" /> <!-- Crie uma imagem 1200x630px -->
+<meta property="og:image" content="https://capicrm.ia.br/og-image.jpg" />
 <meta property="og:locale" content="pt_BR" />
 <meta property="og:site_name" content="CAPI CRM" />
 
@@ -16,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="CAPI CRM | Atendimento que vende." />
 <meta name="twitter:description" content="Nenhum lead esquecido. Nenhuma conversa perdida." />
-<meta name="twitter:image" content="https://capicrm.ia.br/assets/og-image-capi.jpg" />
+<meta name="twitter:image" content="https://capicrm.ia.br/og-image.jpg" />
     <title>Calculadora de No-Show | CAPI CRM</title>
     
     <!-- Tipografia CAPI -->
@@ -260,8 +268,12 @@
             Clica no botão abaixo, deixa seu WhatsApp e a Capi já te manda um papo reto pra gente reverter esse jogo.
         </p>
 
-        <a href="#" id="btn-whats" class="btn-whats" target="_blank">
+        <a href="https://wa.me/5531992488696" id="btn-whats" class="btn-whats" target="_blank">
             💬 Falar com a Capi no WhatsApp
+        </a>
+
+        <a href="saude.html" class="btn-whats" style="margin-top:0.75rem;background:transparent;color:var(--sage-dark);border:2px solid var(--sage-dark);">
+            Ver a CAPI para clínicas e saúde →
         </a>
         
         <p class="capi-quote">"Papo reto, sem enrolação. Deixa com a Capi!"</p>
@@ -296,7 +308,7 @@
             // 5. Prepara o link do WhatsApp com a mensagem personalizada (Fluxo Assíncrono)
             const msgWhats = encodeURIComponent(`Opa, Capi! Fiz a calculadora aqui e vi que meu consultório tá perdendo ${formatBRL(perdaMensal)} por mês. Bora estancar esse sangramento?`);
             // Número do CAPI conforme Master Doc
-            btnWhats.href = `https://wa.me/5531984470001?text=${msgWhats}`;
+            btnWhats.href = `https://wa.me/5531992488696?text=${msgWhats}`;
 
             // 6. Analytics (Umami) - Rastreia a conversão com o valor exato
             if (typeof umami !== 'undefined') {
